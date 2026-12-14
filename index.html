@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css?v=7">
+  <link rel="stylesheet" href="assets/mock.css?v=3">
 </head>
 <body>
 
@@ -297,21 +298,13 @@
     <div class="sec-head center">
       <span class="eyebrow rv" data-i18n="app.eyebrow">L'applicazione</span>
       <h2 class="rv d1" data-i18n-html="app.h2">Un solo programma.<br><em>Immagini e video, un unico database.</em></h2>
+      <p class="lead rv d2" data-i18n="app.lead">Questa è NEST in piccolo, con quattro prove vere. Segui la visita guidata o clicca dove vuoi: accetta un nome, correggi una scala, conferma un contatto, interroga il database, guarda come sono stati addestrati i modelli.</p>
     </div>
-    <div class="window rv">
-      <div class="window-bar"><i></i><i></i><i></i><span id="winTitle">NEST</span></div>
-      <div class="window-body" id="winBody">
-        <video class="on" muted loop playsinline preload="none" poster="media/app-bench.jpg"><source src="media/app-bench.mp4" type="video/mp4"></video>
-        <img src="media/shot-01-canvas-herbarium.jpg" alt="" loading="lazy">
-        <img src="media/shot-02-canvas-field-plot.jpg" alt="" loading="lazy">
-        <img src="media/shot-03-gallery-crabs.jpg" alt="" loading="lazy">
-        <img src="media/shot-04-bench-gorillas.jpg" alt="" loading="lazy">
-        <img src="media/shot-05-measures-polistes.jpg" alt="" loading="lazy" style="object-fit:contain">
-        <img src="media/shot-06-results-polistes.jpg" alt="" loading="lazy">
-      </div>
+    <div class="window mk-win rv">
+      <div class="window-bar"><i></i><i></i><i></i><span id="mkTitle">NEST</span><button type="button" class="mk-tourbtn" id="mkTourBtn" data-i18n="app.tour">Visita guidata</button></div>
+      <div class="mk" id="mk"></div>
     </div>
-    <div class="shots" id="shots"></div>
-    <p class="shot-cap" id="shotCap"></p>
+    <p class="shot-cap" data-i18n-html="app.note">Dati veri, prodotti dai modelli di NEST: 17 farfalle del Natural History Museum di Londra (foto CC BY 4.0, record su GBIF), un rilievo di granchi di mangrovia, Shabani e Kiyomasa (video CC BY 3.0), le vespe di Legan e coll. 2023 (CC BY 4.0). Le decisioni che prendi restano in questa pagina.</p>
   </div>
 </section>
 
@@ -491,6 +484,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script src="media/data.js?v=3"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
+<script src="media/mock-data.js?v=1"></script>
+<script src="assets/mock.js?v=4"></script>
 </body>
 </html>

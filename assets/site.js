@@ -70,6 +70,9 @@
     "rep.l1": "median before", "rep.l2": "median after", "rep.l3": "n = 6 nests · exact paired Wilcoxon",
     "rep.note": "The interface reports values and draws no conclusions: tests are not corrected for multiple comparisons, and the results page says so.",
     "app.eyebrow": "The application", "app.h2": "One program.<br><em>Images and video, one database.</em>",
+    "app.lead": "This is NEST in miniature, with four real cases. Follow the guided tour or click anywhere: accept a name, correct a scale, confirm a contact, query the database, see how the models were trained.",
+    "app.tour": "Guided tour",
+    "app.note": "Real data, produced by NEST's models: 17 butterflies from the Natural History Museum in London (photos CC BY 4.0, records on GBIF), a mangrove crab survey, Shabani and Kiyomasa (video CC BY 3.0), the wasps of Legan et al. 2023 (CC BY 4.0). The decisions you make stay in this page.",
     "rules.eyebrow": "Five rules", "rules.h2": "They apply to every button <em>in the application.</em>",
     "r1.t": "Decisions are made on groups", "r1.p": "Name a cluster of similar crops or approve a queue ordered by uncertainty, instead of handling items one at a time.",
     "r2.t": "Models propose, people decide", "r2.p": "Every box, transcription, name or bout is a proposal with its source and confidence. It becomes data when a person accepts it; the decision stays in the log with its author.",
@@ -155,15 +158,6 @@
         ["Costruttore di misure", "In alto, la distanza fra le due vespe in lunghezze del corpo; sotto, la stessa distanza nei cinque minuti con la soglia della regola. I tratti verdi diventano proposte «CON»."]
       ],
       measures: [["Apertura delle ali", "°"], ["Angolo fra le antenne", "°"], ["Distanza percorsa dalla testa", "px"], ["Distanza percorsa dal torace", "px"]],
-      shots: [
-        ["Bench · video", "NEST · Video · Bench", "Sessione «Window» del gruppo di Shabani: contorni SAM 3, scheletri stimati, proposte di contatto da accettare o rifiutare, controllo con la profondità."],
-        ["Canvas · erbario", "NEST · Immagine · Canvas", "Foglio d'erbario di Quercus pubescens: contorno dell'esemplare (verde), cartellino (blu) collegato all'esemplare, righello (magenta) che dà 29,0 px/mm."],
-        ["Canvas · plot", "NEST · Immagine · Canvas", "Plot di campo: il quadrato segue la cornice a terra; 63 granchi segmentati, 26 dentro il plot. Area sconosciuta perché la foto non ha scala, e l'interfaccia lo dice."],
-        ["Galleria", "NEST · Immagine · Galleria", "93 ritagli non determinati raggruppati in sette gruppi per somiglianza: un nome scientifico determina tutto il gruppo."],
-        ["Bench · gorilla", "NEST · Video · Bench", "Tre gorilla con contorni SAM 3 e scheletri; a destra l'etogramma, 19 proposte del modello in attesa e il controllo del contatto."],
-        ["Misure", "NEST · Video · Bench", "Nido 12 durante l'intrusa: celle proposte da SAM 3, tracce delle due vespe e il costruttore di misure con la distanza centro-centro."],
-        ["Risultati", "NEST · Video · Risultati", "«Postura fra le condizioni»: le quattro misure prima e dopo l'intrusa, una linea per nido, con il test appaiato sotto ogni grafico."]
-      ],
       sent: "Grazie! Ti scriviamo presto.", fail: "Invio non riuscito. Riprova più tardi.", sending: "Invio…"
     },
     en: {
@@ -201,21 +195,13 @@
         ["Measure builder", "At the top, the distance between the two wasps in body lengths; below, the same distance over five minutes with the rule's threshold. The green stretches become “CON” proposals."]
       ],
       measures: [["Wing angle", "°"], ["Antennal angle", "°"], ["Head distance travelled", "px"], ["Thorax distance travelled", "px"]],
-      shots: [
-        ["Bench · video", "NEST · Video · Bench", "Session “Window” of the Shabani group: SAM 3 outlines, estimated skeletons, contact proposals to accept or reject, depth check."],
-        ["Canvas · herbarium", "NEST · Image · Canvas", "Herbarium sheet of Quercus pubescens: specimen outline (green), label (blue) linked to the specimen, ruler (magenta) giving 29.0 px/mm."],
-        ["Canvas · plot", "NEST · Image · Canvas", "Field plot: the quadrat follows the frame on the ground; 63 crabs segmented, 26 inside the plot. Area unknown because the photo has no scale, and the interface says so."],
-        ["Gallery", "NEST · Image · Gallery", "93 undetermined crops grouped into seven groups by similarity: one scientific name determines the whole group."],
-        ["Bench · gorillas", "NEST · Video · Bench", "Three gorillas with SAM 3 outlines and skeletons; on the right the ethogram, 19 model proposals awaiting a verdict and the contact check."],
-        ["Measures", "NEST · Video · Bench", "Nest 12 during the intruder presentation: cells proposed by SAM 3, traces of both wasps and the measure builder with a centre-to-centre distance."],
-        ["Results", "NEST · Video · Results", "“Posture across conditions”: the four measures before and after the intruder, one line per nest, with the paired test under each plot."]
-      ],
       sent: "Thank you! We will write to you soon.", fail: "Sending failed. Please try again later.", sending: "Sending…"
     }
   };
 
   let lang = "it";
   const onLang = [];
+  window.NEST_I18N = { get lang() { return lang; }, on: f => onLang.push(f) };
   const t = k => X[lang][k];
   const num = (v, d = 0) => Number(v).toLocaleString(lang === "it" ? "it-IT" : "en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
 
@@ -636,29 +622,6 @@
     $$("#repCond .chip").forEach(b => b.addEventListener("click", () => { cond = b.dataset.cond; $$("#repCond .chip").forEach(c => c.classList.toggle("on", c === b)); draw(); }));
     $$("#repPose .chip").forEach(b => b.addEventListener("click", () => { pose = b.dataset.pose; $$("#repPose .chip").forEach(c => c.classList.toggle("on", c === b)); draw(); }));
     onLang.push(draw);
-  })();
-
-  /* =========================================================
-     App showcase
-     ========================================================= */
-  (() => {
-    const body = $("#winBody"), strip = $("#shots"); if (!body) return;
-    const layers = [...body.children];
-    const thumbs = ["media/app-bench.jpg", "media/shot-01-canvas-herbarium.jpg", "media/shot-02-canvas-field-plot.jpg", "media/shot-03-gallery-crabs.jpg", "media/shot-04-bench-gorillas.jpg", "media/shot-05-measures-polistes.jpg", "media/shot-06-results-polistes.jpg"];
-    let cur = 0, timer = 0, visible = false, hover = false;
-    strip.innerHTML = thumbs.map((s, i) => `<button class="shot ${i ? "" : "on"}" data-i="${i}"><img src="${s}" alt="" loading="lazy"><span></span></button>`).join("");
-    const btns = $$(".shot", strip);
-    function label() { const S = t("shots"); btns.forEach((b, i) => ($("span", b).textContent = S[i][0])); $("#winTitle").textContent = S[cur][1]; $("#shotCap").textContent = S[cur][2]; }
-    function show(i) {
-      cur = i; layers.forEach((l, k) => l.classList.toggle("on", k === i)); btns.forEach((b, k) => b.classList.toggle("on", k === i)); label();
-      const v = layers[0]; if (i === 0 && visible && !reduce) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
-      clearTimeout(timer); if (!reduce) timer = setTimeout(() => { if (visible && !hover) show((cur + 1) % layers.length); else show(cur); }, i === 0 ? 14000 : 6500);
-    }
-    btns.forEach((b, i) => b.addEventListener("click", () => show(i)));
-    body.addEventListener("pointerenter", () => (hover = true)); body.addEventListener("pointerleave", () => (hover = false));
-    io(body, vis => { visible = vis; if (vis && cur === 0 && !reduce) { const p = layers[0].play(); if (p) p.catch(() => {}); } else if (!vis) layers[0].pause(); }, { threshold: 0.3 });
-    onLang.push(label);
-    show(0);
   })();
 
   /* =========================================================
