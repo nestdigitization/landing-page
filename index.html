@@ -1,1839 +1,496 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEST - Neural Extraction for Specimens Tagging</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --color-primary: #899f6a;
-            --color-secondary: #a47764;
-            --color-accent: #a89a8f;
-            --color-light: #f0e9e0;
-            --color-dark: #2c2c2c;
-            --color-white: #ffffff;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--color-dark);
-            background-color: var(--color-white);
-            overflow-x: hidden;
-        }
-
-        /* --- STILE TOOLTIP AGGIUNTO --- */
-        .tooltip-term {
-            position: relative;
-            cursor: help;
-            text-decoration: underline dotted var(--color-primary);
-            text-underline-offset: 3px;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        .tooltip-term:hover {
-            color: var(--color-secondary);
-        }
-
-        .tooltip-box {
-            visibility: hidden;
-            width: 260px;
-            background-color: var(--color-dark);
-            color: #fff;
-            text-align: left;
-            border-radius: 8px;
-            padding: 12px 15px;
-            position: absolute;
-            z-index: 1001;
-            bottom: 135%; /* Posizionato sopra */
-            left: 50%;
-            transform: translateX(-50%);
-            opacity: 0;
-            transition: opacity 0.3s, transform 0.3s;
-            font-size: 0.85rem;
-            font-weight: 400;
-            line-height: 1.5;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            pointer-events: none;
-        }
-
-        .tooltip-box strong {
-            color: var(--color-primary);
-            display: block;
-            margin-bottom: 4px;
-        }
-        
-        .tooltip-box em {
-            display: block;
-            margin-top: 6px;
-            font-style: italic;
-            color: #ccc;
-            font-size: 0.8rem;
-            border-top: 1px solid #444;
-            padding-top: 6px;
-        }
-
-        .tooltip-box::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -6px;
-            border-width: 6px;
-            border-style: solid;
-            border-color: var(--color-dark) transparent transparent transparent;
-        }
-
-        .tooltip-term:hover .tooltip-box {
-            visibility: visible;
-            opacity: 1;
-            transform: translateX(-50%) translateY(-5px);
-        }
-
-        /* Gestione Tooltip Mobile */
-        @media (max-width: 768px) {
-            .tooltip-box {
-                width: 220px;
-                left: 0;
-                transform: translateX(-20px);
-                bottom: 140%;
-            }
-            .tooltip-term:hover .tooltip-box {
-                transform: translateX(-20px) translateY(-5px);
-            }
-            .tooltip-box::after {
-                left: 40px; 
-            }
-        }
-        /* --- FINE STILE TOOLTIP --- */
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.2rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--color-primary);
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 50px;
-            width: auto;
-            margin-right: 10px;
-            object-fit: contain;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--color-dark);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            font-size: 0.95rem;
-        }
-
-        .nav-links a:hover {
-            color: var(--color-primary);
-        }
-
-        .cta-button {
-            background: var(--color-primary);
-            color: white;
-            padding: 0.7rem 1.8rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .cta-button:hover {
-            background: var(--color-secondary);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(137, 159, 106, 0.3);
-        }
-
-
-        /* Mobile Menu */
-        .mobile-menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 4px;
-            cursor: pointer;
-        }
-
-        .mobile-menu-toggle span {
-            width: 25px;
-            height: 2px;
-            background: var(--color-dark);
-            transition: 0.3s;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 120px 5% 80px;
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            background: linear-gradient(135deg, var(--color-light) 0%, rgba(255, 255, 255, 0.8) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 40px;
-        }
-
-        .hero-text h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            line-height: 1.2;
-            color: var(--color-dark);
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 0.8s;
-        }
-
-        .hero-text h1 span {
-            color: var(--color-primary);
-        }
-
-        .hero-text h1 .small-text {
-            font-size: 0.5em; /* Riduce la dimensione rispetto al testo principale */
-            font-weight: 400; /* Opzionale: lo rende più sottile */
-            display: inline-block; /* Permette un miglior controllo del posizionamento */
-            line-height: 1.2;    /* Regola lo spazio verticale se necessario */
-        }       
-
-        .tagline {
-            font-size: 1.25rem;
-            color: var(--color-accent);
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.8s 0.2s both;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #555;
-            margin-bottom: 2.5rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            animation: fadeInUp 0.8s 0.4s both;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            animation: fadeInUp 0.8s 0.6s both;
-        }
-
-        .secondary-button {
-            background: transparent;
-            color: var(--color-primary);
-            padding: 0.7rem 1.8rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-            border: 2px solid var(--color-primary);
-            cursor: pointer;
-        }
-
-        .secondary-button:hover {
-            background: var(--color-primary);
-            color: white;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 5%;
-            background: white;
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 60px;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            color: var(--color-dark);
-            margin-bottom: 1rem;
-        }
-
-        .section-header p {
-            font-size: 1.1rem;
-            color: #666;
-            line-height: 1.8;
-        }
-
-        .feature-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            padding: 2rem;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-            text-align: center;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
-        }
-
-        .feature-icon {
-            width: 70px;
-            height: 70px;
-            margin: 0 auto 1.5rem;
-            background: var(--color-light);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-
-        .feature-icon img {
-            width: 50%;
-            height: auto;
-            display: block;
-            object-fit: contain;
-        }
-
-        .feature-card h3 {
-            font-size: 1.4rem;
-            color: var(--color-dark);
-            margin-bottom: 1rem;
-        }
-
-        .feature-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        /* How It Works Section */
-        .how-it-works {
-            padding: 80px 5%;
-            background: var(--color-light);
-        }
-
-        .common-upload-step {
-            max-width: 600px;
-            margin: 0 auto 40px;
-            text-align: center;
-            background: white;
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
-            position: relative;
-            z-index: 10;
-        }
-
-        .upload-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            animation: pulse 2s infinite;
-        }
-
-        .upload-icon img {
-            width: 60px;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .common-upload-step h3 {
-            font-size: 1.8rem;
-            color: var(--color-primary);
-            margin-bottom: 0.8rem;
-        }
-
-        .common-upload-step p {
-            font-size: 1.1rem;
-            color: #666;
-        }
-
-        /* Workflow Split Arrows */
-        .workflow-split-arrows {
-            position: relative;
-            height: 100px;
-            max-width: 715px;
-            margin: 0 auto 20px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .workflow-split-arrows::before {
-            content: '';
-            position: absolute;
-            top: -35px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 10px;
-            height: 40px;
-            background: linear-gradient(to right, #7ba85c 50%, #c48969 50%);
-            z-index: 1;
-        }
-
-        .arrow-branch {
-            position: relative;
-            width: 50%;
-            height: 100%;
-        }
-
-        .branch-left .line-curve {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100%;
-            height: 100%;
-            border-top: 5px solid #7ba85c;
-            border-left: 5px solid #7ba85c;
-            border-top-left-radius: 30px;
-            margin-right: 2px;
-        }
-
-        .branch-left .arrow-head {
-            position: absolute;
-            bottom: -5px;
-            left: -9px;
-            width: 0;
-            height: 0;
-            border-left: 10px solid transparent;
-            border-right: 10px solid transparent;
-            border-top: 15px solid #7ba85c;
-        }
-
-        .branch-right .line-curve {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border-top: 5px solid #c48969;
-            border-right: 5px solid #c48969;
-            border-top-right-radius: 30px;
-            margin-left: 2px;
-        }
-
-        .branch-right .arrow-head {
-            position: absolute;
-            bottom: -5px;
-            right: -9px;
-            width: 0;
-            height: 0;
-            border-left: 10px solid transparent;
-            border-right: 10px solid transparent;
-            border-top: 15px solid #c48969;
-        }
-
-        .arrow-mobile {
-            display: none;
-        }
-
-        /* Dual Workflows */
-        .dual-workflows {
-            display: flex;
-            justify-content: center;
-            align-items: stretch;
-            gap: 40px;
-            max-width: 2000px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .workflow-path {
-            flex: 1;
-            width: 0;
-            min-width: 0;
-            background: #fff;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            border: 1px solid #eee;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .workflow-path:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
-        }
-
-        .workflow-path-1 {
-            border-top: 5px solid #7ba85c;
-        }
-
-        .workflow-path-2 {
-            border-top: 5px solid #c48969;
-        }
-
-        .workflow-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .workflow-gif-container {
-            width: 100%;
-            margin-bottom: 2rem;
-            margin-top: 2rem;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            background: #fafafa;
-        }
-
-        .workflow-gif-container img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
-
-        .mids-badge {
-            display: inline-block;
-            padding: 0.5rem 1.5rem;
-            border-radius: 25px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: white;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .mids-1 {
-            background: linear-gradient(135deg, #7ba85c, #9bc17a);
-        }
-
-        .mids-3 {
-            background: linear-gradient(135deg, #c48969, #d4a085);
-        }
-
-        .workflow-header h3 {
-            font-size: 1.6rem;
-            color: var(--color-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .workflow-subtitle {
-            font-size: 1rem;
-            color: #777;
-            font-style: italic;
-        }
-
-        .workflow-process-steps {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .workflow-process-step {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-            position: relative;
-        }
-
-        .step-number-circle {
-            flex-shrink: 0;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: white;
-            z-index: 2;
-        }
-
-        .workflow-path-1 .step-visual-1 .step-number-circle {
-            background: linear-gradient(135deg, #7ba85c, #9bc17a);
-        }
-
-        .workflow-path-1 .step-decode-1 .step-number-circle {
-            background: linear-gradient(135deg, #6a9450, #7ba85c);
-        }
-
-        .workflow-path-1 .step-data-1 .step-number-circle {
-            background: linear-gradient(135deg, #5a8444, #6a9450);
-        }
-
-        .workflow-path-2 .step-visual-2 .step-number-circle {
-            background: linear-gradient(135deg, #c48969, #d4a085);
-        }
-
-        .workflow-path-2 .step-decode-2 .step-number-circle {
-            background: linear-gradient(135deg, #b4795c, #c48969);
-        }
-
-        .workflow-path-2 .step-data-2 .step-number-circle {
-            background: linear-gradient(135deg, #a46950, #b4795c);
-        }
-
-        .step-content-box {
-            flex: 1;
-            background: #f8f8f8;
-            padding: 1.5rem;
-            border-radius: 12px;
-            border-left: 3px solid;
-        }
-
-        .workflow-path-1 .step-visual-1 .step-content-box {
-            border-left-color: #7ba85c;
-        }
-
-        .workflow-path-1 .step-decode-1 .step-content-box {
-            border-left-color: #6a9450;
-        }
-
-        .workflow-path-1 .step-data-1 .step-content-box {
-            border-left-color: #5a8444;
-        }
-
-        .workflow-path-2 .step-visual-2 .step-content-box {
-            border-left-color: #c48969;
-        }
-
-        .workflow-path-2 .step-decode-2 .step-content-box {
-            border-left-color: #b4795c;
-        }
-
-        .workflow-path-2 .step-data-2 .step-content-box {
-            border-left-color: #a46950;
-        }
-
-        .step-content-box h4 {
-            font-size: 1.2rem;
-            color: var(--color-dark);
-            margin-bottom: 0.6rem;
-        }
-
-        .step-content-box h4 img {
-            width: 24px;
-            height: auto;
-            vertical-align: middle;
-            margin-right: 8px;
-        }
-
-        .step-content-box p {
-            font-size: 0.95rem;
-            color: #555;
-            line-height: 1.6;
-        }
-
-        .step-connector {
-            position: absolute;
-            left: 22px;
-            top: 45px;
-            width: 2px;
-            height: calc(100% + 1.5rem);
-            background: linear-gradient(to bottom, #ddd, transparent);
-        }
-
-        .workflow-process-step:last-child .step-connector {
-            display: none;
-        }
-
-        /* Services Section */
-        .services {
-            padding: 80px 5%;
-            background: white;
-        }
-
-        .workflow-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .workflow-options {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 50px;
-        }
-
-        .workflow-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            border: 1px solid #f0f0f0;
-        }
-
-        .workflow-card h3 {
-            font-size: 1.6rem;
-            color: var(--color-primary);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .workflow-number {
-            background: var(--color-primary);
-            color: white;
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1rem;
-        }
-
-        .workflow-steps {
-            margin-top: 1.5rem;
-        }
-
-        .workflow-step {
-            display: flex;
-            align-items: start;
-            margin-bottom: 1.2rem;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .workflow-step::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--color-primary);
-            font-weight: bold;
-        }
-
-        /* Newsletter Section */
-        .newsletter {
-            padding: 80px 5%;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-            color: white;
-            text-align: center;
-        }
-
-        .newsletter-container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .newsletter h2 {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
-        }
-
-        .newsletter p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.95;
-        }
-
-        .newsletter-form {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            min-width: 250px;
-            padding: 0.9rem 1.5rem;
-            border: none;
-            border-radius: 25px;
-            font-size: 1rem;
-        }
-
-        .newsletter-form button {
-            background: white;
-            color: var(--color-primary);
-            padding: 0.9rem 2rem;
-            border: none;
-            border-radius: 25px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-
-        .newsletter-form button:hover {
-            transform: translateY(-2px);
-        }
-
-        /* FAQ Section */
-        .faq {
-            padding: 80px 5%;
-            background: var(--color-light);
-        }
-
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            margin-bottom: 1.5rem;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
-            background: white;
-        }
-
-        .faq-question {
-            background: white;
-            padding: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.3s;
-        }
-
-        .faq-question:hover {
-            background: #f9f9f9;
-        }
-
-        .faq-question h3 {
-            font-size: 1.1rem;
-            color: var(--color-dark);
-        }
-
-        .faq-toggle {
-            font-size: 1.5rem;
-            color: var(--color-primary);
-            transition: transform 0.3s;
-        }
-
-        .faq-answer {
-            padding: 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s, padding 0.3s;
-            background: white;
-            border-top: 1px solid #f0f0f0;
-        }
-
-        .faq-item.active .faq-answer {
-            padding: 1.5rem;
-            max-height: 500px;
-        }
-
-        .faq-item.active .faq-toggle {
-            transform: rotate(45deg);
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 80px 5%;
-            background: white;
-        }
-
-        .contact-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 3rem;
-        }
-
-        .team-member {
-            background: white;
-            border-radius: 15px;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .team-member:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
-        }
-
-        .member-photo {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            margin: 0 auto 1.5rem;
-            overflow: hidden;
-            border: 4px solid var(--color-light);
-            background: var(--color-light);
-        }
-
-        .member-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .member-name {
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: var(--color-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .member-role {
-            font-size: 1rem;
-            color: var(--color-primary);
-            font-weight: 500;
-            margin-bottom: 0.8rem;
-        }
-
-        .member-description {
-            font-size: 0.95rem;
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-
-        .linkedin-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 0.7rem 1.5rem;
-            background: #0077b5;
-            color: white;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-
-        .linkedin-button:hover {
-            background: #006399;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 119, 181, 0.3);
-        }
-
-        .linkedin-icon {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Footer */
-        footer {
-            padding: 2rem 5%;
-            background: var(--color-dark);
-            color: white;
-            text-align: center;
-        }
-
-        /* Cookie Banner */
-        .cookie-banner {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            max-width: 500px;
-            background: rgba(44, 44, 44, 0.95);
-            color: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            z-index: 9999;
-            display: none;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            animation: slideUp 0.5s ease-out;
-        }
-
-        .cookie-banner h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--color-primary);
-        }
-
-        .cookie-banner p {
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            color: #ddd;
-            line-height: 1.4;
-        }
-
-        .cookie-buttons {
-            display: flex;
-            gap: 10px;
-        }
-
-        .cookie-btn-accept {
-            background: var(--color-primary);
-            color: white;
-            border: none;
-            padding: 0.5rem 1.2rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-
-        .cookie-btn-accept:hover {
-            background: var(--color-secondary);
-        }
-
-        .cookie-btn-reject {
-            background: transparent;
-            color: #bbb;
-            border: 1px solid #666;
-            padding: 0.5rem 1.2rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-
-        .cookie-btn-reject:hover {
-            color: white;
-            border-color: white;
-        }
-
-        /* Messages */
-        .success-message, .error-message {
-            display: none;
-            padding: 1rem;
-            border-radius: 5px;
-            margin-top: 1rem;
-        }
-
-        .success-message {
-            background: #4caf50;
-            color: white;
-        }
-
-        .error-message {
-            background: #f44336;
-            color: white;
-        }
-
-        .success-message.show, .error-message.show {
-            display: block;
-            animation: fadeIn 0.3s;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideUp {
-            from {
-                transform: translateY(100px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        /* Language Switcher */
-        .lang-switch {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 0.35rem 0.75rem;
-            border-radius: 20px;
-            border: 1.5px solid #ddd;
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--color-dark);
-            transition: all 0.3s;
-            background: transparent;
-            white-space: nowrap;
-        }
-
-        .lang-switch:hover {
-            background: var(--color-light);
-            border-color: var(--color-primary);
-            color: var(--color-primary);
-        }
-
-        .lang-switch .flag {
-            font-size: 1.1rem;
-            line-height: 1;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 968px) {
-            .workflow-split-arrows {
-                height: 60px;
-                margin-bottom: 20px;
-            }
-
-            .arrow-branch {
-                display: none;
-            }
-
-            .arrow-mobile {
-                display: block;
-                width: 2px;
-                height: 100%;
-                background: #ccc;
-                position: relative;
-            }
-
-            .arrow-mobile .arrow-head {
-                position: absolute;
-                bottom: 0;
-                left: -5px;
-                width: 0;
-                height: 0;
-                border-left: 6px solid transparent;
-                border-right: 6px solid transparent;
-                border-top: 8px solid #ccc;
-            }
-
-            .dual-workflows {
-                flex-direction: column;
-                gap: 30px;
-                padding: 0 20px;
-            }
-
-            .workflow-path {
-                width: 100%;
-                flex: auto;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: white;
-                flex-direction: column;
-                padding: 2rem;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu-toggle {
-                display: flex;
-            }
-
-            .workflow-options {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .team-grid {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .cookie-banner {
-                bottom: 0;
-                left: 0;
-                right: 0;
-                max-width: 100%;
-                border-radius: 12px 12px 0 0;
-            }
-        }
-    </style>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function() {
-            emailjs.init({
-                publicKey: "naafauub4EK_7kPXB",
-            });
-        })();
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEST — Dai pixel ai dati di biodiversità</title>
+  <meta name="description" content="NEST ricava dati di biodiversità da foto e video: cassette museali, fogli d'erbario, rilievi di campo e comportamento animale. I modelli propongono, le persone decidono. Funziona anche senza rete.">
+  <meta property="og:title" content="NEST — Dai pixel ai dati di biodiversità">
+  <meta property="og:description" content="Collezioni, rilievi di campo e video di comportamento in un'unica applicazione desktop. I modelli propongono, le persone decidono.">
+  <meta property="og:image" content="media/hero.jpg">
+  <meta name="theme-color" content="#090d0a">
+  <link rel="icon" href="icons/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="#" class="logo">
-                <img src="icons/logo.png" alt="Logo NEST">
-                <span>NEST</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#features">Vantaggi</a></li>
-                <li><a href="#how-it-works">Come Funziona</a></li>
-                <li><a href="#services">Servizi</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="#contact">Contatti</a></li>
-                <li><a href="#newsletter" class="cta-button">Resta Aggiornato</a></li>
-            </ul>
-                <a href="index_en.html" class="lang-switch" title="Switch to English">
-                    <img src="icons/uk-flag.png" alt="English" style="width: 20px; height: auto; margin-right: 5px;">
-                    <span>EN</span>
-                </a>
-            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>
-                Neural Extraction <br>
-                <span class="small-text">for</span> <br>
-                <span>Specimens Tagging</span>
-                </h1>
-                <p class="tagline">Rendiamo ogni museo un patrimonio accessibile al mondo</p>
-                <p class="hero-description">
-                    Semplifichiamo la digitalizzazione delle collezioni museali con strumenti personalizzabili su misura. 
-                    La nostra piattaforma AI-assistita trasforma il processo di catalogazione, 
-                    rendendo accessibili anche i tesori nascosti nei depositi.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#newsletter" class="cta-button">Richiedi Accesso Beta</a>
-                    <a href="#how-it-works" class="secondary-button">Scopri Come Funziona</a>
-                </div>
-            </div>
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand"><span class="brand-mark"><img src="icons/logo.png" alt=""></span>NEST</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#materiali" data-i18n="nav.what">Cosa fa</a></li>
+    <li><a href="#collezioni" data-i18n="nav.demo">Prova</a></li>
+    <li><a href="#comportamento" data-i18n="nav.video">Video</a></li>
+    <li><a href="#principi" data-i18n="nav.rules">Principi</a></li>
+    <li><a href="#servizi" data-i18n="nav.services">Servizi</a></li>
+    <li><a href="#team" data-i18n="nav.team">Team</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button type="button" data-lang="it" class="on">IT</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <a href="#beta" class="btn btn-primary" data-i18n="nav.cta">Entra nella beta</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-media">
+    <video data-auto muted loop playsinline preload="auto" poster="media/hero.jpg">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="viewfinder"><i></i><i></i><i></i><i></i></div>
+  <div class="hud tr"><span class="rec"></span><span data-i18n="hero.hud">SAM 3 · contorni per individuo · KIY / SHA</span></div>
+  <div class="hud br">Video: Something About Gorillas, CC BY 3.0 · <span data-i18n="hero.hud2">contorni calcolati da NEST</span></div>
+
+  <div class="wrap hero-inner">
+    <span class="eyebrow" data-i18n="hero.eyebrow">Dati di biodiversità da foto e video</span>
+    <h1><span class="line"><span data-i18n="hero.h1a">Dai pixel</span></span><span class="line"><span data-i18n-html="hero.h1b"><em>ai dati.</em></span></span></h1>
+    <p class="lead" data-i18n="hero.lead">NEST trasforma cassette museali, fogli d'erbario, rilievi di campo e video di comportamento in dati scientifici verificati. I modelli propongono, le persone decidono. Tutto sul tuo computer, anche senza rete.</p>
+    <div class="rotator"><span data-i18n="hero.rot">In questo momento sta guardando:</span> <b id="rotWord">gorilla</b></div>
+    <div class="hero-cta">
+      <a href="#collezioni" class="btn btn-primary"><span data-i18n="hero.cta1">Provalo qui sotto</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a href="#comportamento" class="btn btn-ghost"><span data-i18n="hero.cta2">Guarda i video</span> <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
+    </div>
+    <div class="hero-stats">
+      <div><strong data-count="63">0</strong><span data-i18n="hero.s1">granchi segmentati in un'unica foto di campo da 45 megapixel</span></div>
+      <div><strong data-count="36">0</strong><span data-i18n="hero.s2">video grezzi di vespe, fino al risultato di un articolo pubblicato</span></div>
+      <div><strong data-i18n="hero.s3n">0,67 → 0,90</strong><span data-i18n="hero.s3">precisione del «contatto» fra gorilla, aggiungendo la profondità</span></div>
+      <div><strong data-count="7">0</strong><span data-i18n="hero.s4">famiglie di formati standard in uscita e in entrata, da Darwin Core a NWB</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span data-i18n="mq.1">cassette entomologiche</span><span data-i18n="mq.2">fogli d'erbario</span><span data-i18n="mq.3">cartellini scritti a mano</span><span data-i18n="mq.4">plot di mangrovia</span><span data-i18n="mq.5">immagini da drone</span><span data-i18n="mq.6">nidi di Polistes</span><span data-i18n="mq.7">gorilla allo zoo</span><span data-i18n="mq.8">fototrappole</span><span data-i18n="mq.9">dipinti</span>
+    <span data-i18n="mq.1">cassette entomologiche</span><span data-i18n="mq.2">fogli d'erbario</span><span data-i18n="mq.3">cartellini scritti a mano</span><span data-i18n="mq.4">plot di mangrovia</span><span data-i18n="mq.5">immagini da drone</span><span data-i18n="mq.6">nidi di Polistes</span><span data-i18n="mq.7">gorilla allo zoo</span><span data-i18n="mq.8">fototrappole</span><span data-i18n="mq.9">dipinti</span>
+  </div>
+</div>
+
+<!-- ================= MATERIALS ================= -->
+<section class="sec" id="materiali">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i18n="mat.eyebrow">Tre materiali, un solo modello di dati</span>
+      <h2 class="rv d1" data-i18n-html="mat.h2">Immagini e video arrivano più in fretta<br>di quanto si riesca a <em>trascriverli.</em></h2>
+      <p class="lead rv d2" data-i18n="mat.lead">Collezioni, rilievi e studi di comportamento hanno lo stesso problema: i modelli riducono il lavoro, ma la loro uscita diventa dato solo quando qualcuno l'ha controllata. NEST rende quel controllo rapido, tracciato e condiviso.</p>
+    </div>
+    <div class="materials">
+      <a class="mat rv" href="#collezioni">
+        <div class="mat-media"><img src="media/herbarium.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div>
+        <span class="go">↗</span>
+        <div class="mat-body">
+          <span class="num">01 · <span data-i18n="mat.c1k">COLLEZIONI</span></span>
+          <h3 data-i18n="mat.c1t">Esemplari museali</h3>
+          <p data-i18n="mat.c1p">Cassette, fogli d'erbario e singoli esemplari diventano un record per esemplare: ritaglio, numero di catalogo, cartellini collegati e trascritti, campi Darwin Core, storia delle determinazioni.</p>
+          <ul><li>YOLO</li><li>OCR · TrOCR · VLM</li><li>Darwin Core</li><li>GBIF</li></ul>
         </div>
-    </section>
-
-    <section id="features" class="features">
-        <div class="section-header">
-            <h2>I Vantaggi di NEST</h2>
-            <p>Una soluzione completa pensata per le esigenze specifiche dei musei di storia naturale e non solo</p>
+      </a>
+      <a class="mat rv d1" href="#campo">
+        <div class="mat-media"><img src="media/plot.jpg" alt="" loading="lazy"></div>
+        <span class="go">↗</span>
+        <div class="mat-body">
+          <span class="num">02 · <span data-i18n="mat.c2k">CAMPO</span></span>
+          <h3 data-i18n="mat.c2t">Rilievi sul campo</h3>
+          <p data-i18n="mat.c2p">Foto di plot e da drone: rilevamento a tasselli su immagini enormi, nomi assegnati a gruppi interi, tabelle plot × taxon con densità. Un plot vuoto non è un plot non rilevato.</p>
+          <ul><li>SAM 3</li><li>DINOv2 / v3</li><li>k-means sferico</li><li>GSD</li></ul>
         </div>
-        <div class="feature-cards">
-            <div class="feature-card">
-                <div class="feature-icon"><img src="icons/velocità.png" alt="Icona Velocità"></div>
-                <h3>Velocità</h3>
-                <p>Digitalizza intere collezioni in una frazione del tempo tradizionale. Il nostro sistema AI-assistito accelera drasticamente il processo di catalogazione.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><img src="icons/automazione.png" alt="Icona Automazione"></div>
-                <h3>Automazione</h3>
-                <p>Riconoscimento automatico di oggetti e specie, lettura OCR delle etichette, standardizzazione dei metadati. L'AI lavora per te, tu mantieni il controllo.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><img src="icons/adattabilità.png" alt="Icona Adattabilità"></div>
-                <h3>Adattabilità</h3>
-                <p>Personalizzazione completa per ogni tipo di collezione. Da una piccola collezione ad una collezione enorme, ci adattiamo alle vostre esigenze specifiche.</p>
-            </div>
+      </a>
+      <a class="mat rv d2" href="#comportamento">
+        <div class="mat-media"><video data-auto muted loop playsinline preload="none" poster="media/window.jpg"><source src="media/window.mp4" type="video/mp4"></video></div>
+        <span class="go">↗</span>
+        <div class="mat-body">
+          <span class="num">03 · <span data-i18n="mat.c3k">COMPORTAMENTO</span></span>
+          <h3 data-i18n="mat.c3t">Video di comportamento</h3>
+          <p data-i18n="mat.c3p">Arene, nidi, zoo e fototrappole: tracce, pose, elementi della scena, etogramma, interazioni e confronti statistici fra condizioni. Ogni riga dell'analisi riporta ai fotogrammi.</p>
+          <ul><li>SAM 3.1</li><li>YOLO-pose</li><li>SuperAnimal</li><li>BORIS · NWB</li></ul>
         </div>
-    </section>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <section id="how-it-works" class="how-it-works">
-        <div class="section-header">
-            <h2>Dalla Foto al Database</h2>
-            <p>Due percorsi di digitalizzazione intelligente per ogni esigenza del museo</p>
-        </div>
-        
-        <div class="common-upload-step">
-            <div class="upload-icon">
-                <img src="icons/caricamento_immagini.png" alt="Icona Caricamento">
-            </div>
-            <h3>Caricamento Immagini</h3>
-            <p>Carica le foto dei tuoi reperti: scatole con più oggetti o singoli campioni con cartellini</p>
-        </div>
-
-        <div class="workflow-split-arrows">
-            <div class="arrow-branch branch-left">
-                <div class="line-curve"></div>
-                <div class="arrow-head"></div>
-            </div>
-            <div class="arrow-branch branch-right">
-                <div class="line-curve"></div>
-                <div class="arrow-head"></div>
-            </div>
-            <div class="arrow-mobile">
-                <div class="arrow-head"></div>
-            </div>
-        </div>
-
-        <div class="dual-workflows">
-            <div class="workflow-path workflow-path-1">
-                <div class="workflow-header">
-                    <div class="mids-badge mids-1">
-                        <span class="tooltip-term">MIDS 1
-                            <span class="tooltip-box">
-                                <strong>MIDS 1 (Basic Record)</strong>
-                                Livello base di digitalizzazione: catalogo sommario con numero inventario e presenza fisica confermata.
-                                <em>Per Musei d'Arte: Inventario di base / Checklist inventariale.</em>
-                            </span>
-                        </span>
-                    </div>
-                    <h3>Flusso 1: Riconoscimento Individui</h3>
-                    <p class="workflow-subtitle">Digitalizzazione rapida di collezioni multiple</p>
-                </div>
-                <div class="workflow-process-steps">
-                    <div class="workflow-process-step step-visual-1">
-                        <div class="step-number-circle">1</div>
-                        <div class="step-content-box">
-                            <h4>
-                                <img src="icons/riconoscimento_visivo.png" alt="Icona"> 
-                                Riconoscimento Visivo
-                            </h4>
-                            <p>Identificazione automatica dei singoli individui nella foto</p>
-                        </div>
-                        <div class="step-connector"></div>
-                    </div>
-                    <div class="workflow-process-step step-decode-1">
-                        <div class="step-number-circle">2</div>
-                        <div class="step-content-box">
-                            <h4>
-                                <img src="icons/classificazione_automatica.png" alt="Icona"> 
-                                Classificazione automatica
-                            </h4>
-                            <p>Assegnazione di <span class="tooltip-term">classi tassonomiche
-                                <span class="tooltip-box">
-                                    <strong>Classi Tassonomiche</strong>
-                                    Gerarchia di classificazione biologica (Regno, Phylum, Classe, Ordine).
-                                    <em>Per Musei d'Arte: Categorie stilistiche, Periodo storico, Scuola artistica.</em>
-                                </span>
-                            </span> agli oggetti riconosciuti</p>
-                        </div>
-                        <div class="step-connector"></div>
-                    </div>
-                    <div class="workflow-process-step step-data-1">
-                        <div class="step-number-circle">3</div>
-                        <div class="step-content-box">
-                            <h4>
-                                <img src="icons/dati_standardizzati.png" alt="Icona"> 
-                                Dati standardizzati
-                            </h4>
-                            <p>Codici individuo, dati di specie e <span class="tooltip-term">tipo nomenclaturale
-                                <span class="tooltip-box">
-                                    <strong>Tipo Nomenclaturale</strong>
-                                    L'esemplare fisico specifico su cui è basata la descrizione scientifica di una specie.
-                                    <em>Per Musei d'Arte: L'Originale, il Capolavoro autentico o l'Opera di riferimento (vs. copie o bottega).</em>
-                                </span>
-                            </span></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="workflow-gif-container">
-                    <img src="icons/detection.gif" alt="Animazione di Rilevamento">
-                </div>
-            </div>
-
-            <div class="workflow-path workflow-path-2">
-                <div class="workflow-header">
-                    <div class="mids-badge mids-3">
-                        <span class="tooltip-term">MIDS 3
-                            <span class="tooltip-box">
-                                <strong>MIDS 3 (Extended)</strong>
-                                Digitalizzazione avanzata: include media di qualità, dati estesi, georeferenziazione e collegamenti.
-                                <em>Per Musei d'Arte: Scheda di catalogo completa (OA/RA) con provenienza, mostre e bibliografia.</em>
-                            </span>
-                        </span>
-                    </div>
-                    <h3>Flusso 2: Digitalizzazione Cartellini</h3>
-                    <p class="workflow-subtitle">Estrazione completa dei metadati scientifici</p>
-                </div>
-                <div class="workflow-process-steps">
-                    <div class="workflow-process-step step-visual-2">
-                        <div class="step-number-circle">1</div>
-                        <div class="step-content-box">
-                            <h4>
-                                <img src="icons/riconoscimento_visivo.png" alt="Icona"> 
-                                Riconoscimento visivo
-                            </h4>
-                            <p>Riconoscimento e isolamento dei cartellini dalla foto</p>
-                        </div>
-                        <div class="step-connector"></div>
-                    </div>
-                    <div class="workflow-process-step step-decode-2">
-                        <div class="step-number-circle">2</div>
-                        <div class="step-content-box">
-                            <h4>
-                                <img src="icons/classificazione_automatica.png" alt="Icona"> 
-                                Classificazione automatica
-                            </h4>
-                            <p>OCR + <span class="tooltip-term">LLM
-                                <span class="tooltip-box">
-                                    <strong>Large Language Model</strong>
-                                    Intelligenza Artificiale avanzata capace di comprendere e generare testo umano.
-                                    <em>Per Musei d'Arte: Utile per trascrivere calligrafie antiche in lettere, diari d'artista o annotazioni d'archivio.</em>
-                                </span>
-                            </span> per estrazione e interpretazione del testo</p>
-                        </div>
-                        <div class="step-connector"></div>
-                    </div>
-                    <div class="workflow-process-step step-data-2">
-                        <div class="step-number-circle">3</div>
-                        <div class="step-content-box">
-                            <h4>
-                                <img src="icons/dati_standardizzati.png" alt="Icona"> 
-                                Dati standardizzati
-                            </h4>
-                            <p>Dati validati in formato <span class="tooltip-term">Darwin Core
-                                <span class="tooltip-box">
-                                    <strong>Darwin Core (DwC)</strong>
-                                    Standard internazionale per la condivisione di dati sulla biodiversità.
-                                    <em>Per Musei d'Arte: Standard descrittivi come LIDO (Lightweight Information Describing Objects) o CDWA.</em>
-                                </span>
-                            </span> standard per musei</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="workflow-gif-container">
-                    <img src="icons/labels.gif" alt="Animazione Etichette">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="services" class="services">
-        <div class="workflow-container">
-            <div class="section-header">
-                <h2>Modalità di Servizio</h2>
-                <p>Scegli come implementare NEST nel tuo museo: autonomia o supporto completo</p>
-            </div>
-            <div class="workflow-options">
-                <div class="workflow-card">
-                    <h3>
-                        <span class="workflow-number">A</span>
-                        Modalità Autonoma
-                    </h3>
-                    <p>Il vostro personale gestisce autonomamente la digitalizzazione con il nostro software</p>
-                    <div class="workflow-steps">
-                        <div class="workflow-step">
-                            <span>Formazione iniziale del personale museale</span>
-                        </div>
-                        <div class="workflow-step">
-                            <span>Configurazione personalizzata della piattaforma</span>
-                        </div>
-                        <div class="workflow-step">
-                            <span>Elaborazione AI-assistita di immagini e metadati</span>
-                        </div>
-                        <div class="workflow-step">
-                            <span>Revisione e validazione da parte dell'operatore</span>
-                        </div>
-                        <div class="workflow-step">
-                            <span>Integrazione nel database standardizzato</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="workflow-card">
-                    <h3>
-                        <span class="workflow-number">B</span>
-                        Servizio Completo
-                    </h3>
-                    <p>Il nostro team si reca in loco e si occupa dell'intero processo</p>
-                    <div class="workflow-steps">
-                        <div class="workflow-step">
-                            <span>Analisi preliminare della collezione</span>
-                        </div>
-                        <div class="workflow-step">
-                            <span>Il team NEST si reca presso il museo</span>
-                        </div>
-                        <div class="workflow-step">
-                            <span>Elaborazione e strutturazione dei dati</span>
-                        </div>
-                        <div class="workflow-step">
-                            <span>Consegna del database completo</span>
-                        </div>
-                        <div class="workflow-step">
-                            <span>Supporto continuativo e aggiornamenti</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="newsletter" class="newsletter">
-        <div class="newsletter-container">
-            <h2>Unisciti alla Beta</h2>
-            <p>Sii tra i primi a rivoluzionare la digitalizzazione del tuo museo. Ricevi aggiornamenti sul lancio e dettagli sul pricing.</p>
-            <form id="newsletterForm" class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
-                <input type="email" name="user_email" placeholder="La tua email" required>
-                <button type="submit">Richiedi Accesso</button>
-            </form>
-            <div class="success-message" id="successMessage">
-                Grazie per l'interesse! Ti contatteremo presto con maggiori dettagli.
-            </div>
-            <div class="error-message" id="errorMessage">
-                Si è verificato un errore durante l'invio. Riprova più tardi.
-            </div>
-        </div>
-    </section>
-
-    <section id="faq" class="faq">
-        <div class="faq-container">
-            <div class="section-header">
-                <h2>Domande Frequenti</h2>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    <h3>Che tipo di musei possono utilizzare NEST?</h3>
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>NEST è progettato per adattarsi a qualsiasi tipo di museo. Abbiamo iniziato con i musei di storia naturale come early adopter, ma la nostra piattaforma è completamente personalizzabile per collezioni d'arte, archeologia, etnografia, e qualsiasi altra tipologia di patrimonio culturale.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    <h3>È necessaria una formazione tecnica per utilizzare il software?</h3>
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>No, il nostro software è progettato per essere intuitivo e user-friendly. Offriamo una formazione iniziale breve e manuali di supporto dettagliati. Il personale museale può iniziare a digitalizzare dopo poche ore di training.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    <h3>Come funziona l'intelligenza artificiale nel sistema?</h3>
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>L'AI agisce come assistente: riconosce automaticamente oggetti e specie, legge le etichette tramite OCR, e suggerisce la standardizzazione dei dati. Tuttavia, tutte le decisioni finali rimangono sotto il controllo dell'operatore umano, garantendo accuratezza scientifica e qualità dei contenuti.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    <h3>Quali standard di catalogazione supportate?</h3>
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>NEST supporta tutti i principali standard riconosciuti a livello museale e scientifico internazionale (es. <span class="tooltip-term">Darwin Core
-                        <span class="tooltip-box">
-                            <strong>Darwin Core (DwC)</strong>
-                            Standard internazionale per la condivisione di dati sulla biodiversità.
-                            <em>Per Musei d'Arte: Standard descrittivi come LIDO o CDWA.</em>
-                        </span>
-                    </span>). La piattaforma può essere configurata per conformarsi agli standard specifici del vostro museo o alle linee guida nazionali.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    <h3>Quando sarà disponibile la versione completa?</h3>
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Attualmente abbiamo un prototipo funzionante e stiamo preparando il lancio della beta. Iscrivendoti alla newsletter riceverai aggiornamenti tempestivi sul lancio e avrai accesso prioritario alla piattaforma.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
-                    <h3>Posso vedere una demo del sistema?</h3>
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Certamente! Una volta iscritto alla newsletter per l'accesso beta, potrai richiedere una demo personalizzata. Ti mostreremo come NEST può adattarsi specificamente alle esigenze del tuo museo.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact">
-        <div class="contact-container">
-            <div class="section-header">
-                <h2>Il Nostro Team</h2>
-                <p>I musei non sono un vecchio contenitore di inutili oggetti polverosi. Il nostro obiettivo è portare innovazione e resuscitare il nostro patrimonio culturale.</p>
-            </div>
-            
-            <div class="team-grid">
-                <div class="team-member">
-                    <div class="member-photo">
-                        <img src="icons/andrea-cerofolini.jpg" alt="Andrea Cerofolini">
-                    </div>
-                    <h3 class="member-name">Andrea Cerofolini</h3>
-                    <p class="member-role">Co-Founder</p>
-                    <p class="member-description">
-                        Ex ricercatore al Museo La Specola di Firenze
-                    </p>
-                    <a href="https://www.linkedin.com/in/andrea-cerofolini-aa287a303/" class="linkedin-button" target="_blank">
-                        <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                        LinkedIn
-                    </a>
-                </div>
-
-                <div class="team-member">
-                    <div class="member-photo">
-                        <img src="icons/michele-bertoncini.jpg" alt="Michele Bertoncini">
-                    </div>
-                    <h3 class="member-name">Michele Bertoncini</h3>
-                    <p class="member-role">Co-Founder</p>
-                    <p class="member-description">
-                        Ex ricercatore al Museo La Specola di Firenze
-                    </p>
-                    <a href="https://www.linkedin.com/in/michele-bertoncini-73b7871bb/" class="linkedin-button" target="_blank">
-                        <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                        LinkedIn
-                    </a>
-                </div>
-                <div class="team-member">
-                    <div class="member-photo">
-                        <img src="icons/andrelfoto.jpg" alt="Andres Lazzari">
-                    </div>
-                    <h3 class="member-name">Andres Lazzari</h3>
-                    <p class="member-role">CTO</p>
-                    <p class="member-description">
-                        Sviluppatore full-stack
-                    </p>
-                    <a href="https://www.linkedin.com/in/andres-lazzari/" class="linkedin-button" target="_blank">
-                        <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                        LinkedIn
-                    </a>
-                </div>
-
-                <div class="team-member">
-                    <div class="member-photo">
-                        <img src="icons/amir-eid.jpg" alt="Amir Eid">
-                    </div>
-                    <h3 class="member-name">Amir Eid</h3>
-                    <p class="member-role">CTO</p>
-                    <p class="member-description">
-                        Sviluppatore full-stack
-                    </p>
-                    <a href="https://www.linkedin.com/in/amireid/" class="linkedin-button" target="_blank">
-                        <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                        LinkedIn
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2025 NEST. Tutti i diritti riservati. | Rendiamo ogni museo un patrimonio accessibile al mondo</p>
-    </footer>
-
-    <div id="cookieConsentBanner" class="cookie-banner">
-        <h4>Utilizziamo i cookie per migliorare NEST</h4>
-        <p>
-            Utilizziamo cookie tecnici e di analisi per capire come interagisci con il sito e migliorarlo. 
-            Rispettiamo la tua privacy: i dati sono anonimi.
-        </p>
-        <div class="cookie-buttons">
-            <button class="cookie-btn-accept" onclick="acceptCookies()">Accetta Tutto</button>
-            <button class="cookie-btn-reject" onclick="rejectCookies()">Rifiuta</button>
-        </div>
+<!-- ================= DEMO: HERBARIUM ================= -->
+<section class="sec" id="collezioni" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i18n="herb.eyebrow">Prova 1 · Collezioni</span>
+      <h2 class="rv d1" data-i18n-html="herb.h2">Dal foglio d'erbario<br>al <em>record pronto per GBIF.</em></h2>
+      <p class="lead rv d2" data-i18n="herb.lead">Un foglio vero dell'Herbarium GJO di Graz, elaborato da NEST. Segui i sei passi: il contorno, le caselle, il righello e la trascrizione grezza sono quelli prodotti dall'applicazione. La decisione, qui, spetta a te.</p>
     </div>
 
-<script>
-        // === Cookie Consent Logic & Tracking ===
-        function loadTrackingScript() {
-            // Script di Microsoft Clarity
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "uapk5afb76"); // ID Corretto inserito qui
-            
-            console.log("Tracking attivato.");
-        }
+    <div class="demo rv">
+      <div class="demo-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="demo-tag">Quercus pubescens · GJO 0099640 · Canvas</span>
+        <span class="live" data-i18n="demo.live">dati reali</span>
+      </div>
+      <div class="herb">
+        <div class="herb-stage" id="herbStage">
+          <img src="media/herbarium.jpg" alt="Foglio d'erbario di Quercus pubescens, Herbarium GJO" loading="lazy">
+          <div class="scanline" id="herbScan"></div>
+          <svg id="herbSvg" viewBox="0 0 961 1280" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div>
+          <div class="steps" id="herbSteps"></div>
+          <div class="panel" id="herbPanel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        document.addEventListener("DOMContentLoaded", function() {
-            const consent = localStorage.getItem('nest_cookie_consent');
-            const banner = document.getElementById('cookieConsentBanner');
+<!-- ================= DEMO: FIELD ================= -->
+<section class="sec" id="campo" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i18n="plot.eyebrow">Prova 2 · Campo</span>
+      <h2 class="rv d1" data-i18n-html="plot.h2">Sessantatré granchi.<br><em>Una foto. Nessuno contato due volte.</em></h2>
+      <p class="lead rv d2" data-i18n="plot.lead">Una foto da 8192 × 5464 pixel di un plot in mangrovia. NEST la elabora a piena risoluzione in tasselli sovrapposti e fonde i risultati in due passaggi, così un animale a cavallo di due tasselli resta uno. Passa il mouse sulla foto per la lente.</p>
+    </div>
+    <div class="demo rv">
+      <div class="demo-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="demo-tag">2C0A1185.CR3 · 8192 × 5464 px · <span data-i18n="plot.tag">rilevamento a tasselli</span></span>
+        <button class="chip" id="plotRun">▶ <span data-i18n="plot.run">Rielabora</span></button>
+      </div>
+      <div class="plot-wrap">
+        <div class="plot-stage" id="plotStage">
+          <img src="media/plot.jpg" alt="Plot in mangrovia con granchi" loading="lazy">
+          <svg id="plotSvg" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="loupe" id="loupe"></div>
+          <div class="plot-tip" id="plotTip"></div>
+        </div>
+        <div class="side">
+          <div class="kpi"><strong id="crabCount">0</strong><span data-i18n="plot.k1">granchi segmentati</span><div class="bar"><i id="tileBar"></i></div></div>
+          <div class="kpi"><strong id="inCount" style="color:#c59cf0">0</strong><span data-i18n="plot.k3">dentro il plot, cioè dentro il telaio a terra</span></div>
+          <div class="kpi"><strong id="tileCount">0</strong><span data-i18n="plot.k2">tasselli a piena risoluzione</span></div>
+          <p data-i18n="plot.side">La foto non porta una scala: NEST lo dichiara («area sconosciuta») invece di calcolare una densità. Con un riferimento a terra o i dati del drone, la superficie si ricava da quota, focale e sensore.</p>
+        </div>
+      </div>
 
-            if (consent === 'true') {
-                // Se ha già accettato in passato, avvia subito il tracciamento
-                loadTrackingScript();
-            } else if (consent === 'false') {
-                // Se ha rifiutato, non fare nulla
-            } else {
-                // Se non c'è scelta (prima visita), mostra il banner dopo 1 secondo
-                setTimeout(() => {
-                    banner.style.display = 'block';
-                }, 1000);
-            }
-        });
+      <div class="gallery-head" id="galleria">
+        <div>
+          <span class="eyebrow" data-i18n="gal.eyebrow">Galleria</span>
+          <h3 style="margin-top:12px" data-i18n-html="gal.h3">93 ritagli, 7 gruppi. <em>Decidi sui gruppi.</em></h3>
+          <p class="note" style="margin-top:8px" data-i18n="gal.note">Ritagli veri del progetto, raggruppati per somiglianza visiva con DINOv2 e lo stesso k-means sferico di NEST. Seleziona un gruppo e dagli un nome: tutti i suoi membri ricevono la determinazione in un colpo.</p>
+        </div>
+        <div class="gstats">
+          <div><b id="gNamed">0</b><span data-i18n="gal.s1">ritagli determinati</span></div>
+          <div><b id="gDec">0</b><span data-i18n="gal.s2">decisioni</span></div>
+          <div><b id="gRatio">—</b><span data-i18n="gal.s3">ritagli per decisione</span></div>
+        </div>
+      </div>
+      <div class="gwrap">
+      <div class="groups" id="groups"></div>
+      <div class="namer" id="namer" aria-disabled="true">
+        <span class="what" id="namerWhat"></span>
+        <input id="namerInput" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="gal.ph" placeholder="es. Brachyura sp. 1">
+        <button class="btn btn-primary" id="namerGo" data-i18n="gal.go">Assegna a tutto il gruppo</button>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        function acceptCookies() {
-            localStorage.setItem('nest_cookie_consent', 'true');
-            document.getElementById('cookieConsentBanner').style.display = 'none';
-            loadTrackingScript(); // Avvia il tracciamento ora
-        }
+<!-- ================= BEHAVIOUR ================= -->
+<section class="sec" id="comportamento" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i18n="beh.eyebrow">Video · Comportamento</span>
+      <h2 class="rv d1" data-i18n-html="beh.h2">Dal video grezzo<br>al <em>confronto statistico.</em></h2>
+      <p class="lead rv d2" data-i18n="beh.lead">Sessioni, tracce, pose ed etogramma in un'unica vista. SAM 3 segue i contorni per tutto il video, la persona assegna i frammenti agli individui, le regole geometriche trasformano distanze e angoli in proposte di comportamento.</p>
+    </div>
+    <div class="beh rv">
+      <div class="beh-tabs" id="behTabs">
+        <button class="beh-tab on" data-v="0"><b data-i18n="beh.t1">Contorni che seguono gli animali</b><small data-i18n="beh.t1s">Shabani e Kiyomasa alla finestra: un contorno per individuo, l'etogramma che si riempie sotto.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="1"><b data-i18n="beh.t2">Frammenti che diventano individui</b><small data-i18n="beh.t2s">Il tracciatore perde e ritrova le vespe con nomi nuovi. Una sola decisione riunisce i frammenti nella fondatrice.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="2"><b data-i18n="beh.t3">Contatti che diventano proposte</b><small data-i18n="beh.t3s">Fondatrice e intrusa sul favo, con le celle mappate da SAM 3. Quando i contorni si avvicinano sotto soglia, nasce una proposta di «contatto».</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="3"><b data-i18n="beh.t4">La regola si controlla sul fotogramma</b><small data-i18n="beh.t4s">La misura scorre sotto il video; dove la curva scende sotto la linea, la fondatrice è sull'intrusa.</small><i class="prog"></i></button>
+      </div>
+      <div class="beh-stage" id="behStage">
+        <video muted playsinline preload="none" poster="media/window.jpg" class="on"><source src="media/window.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/wasp-traces.jpg"><source src="media/wasp-traces.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/wasp-contacts.jpg"><source src="media/wasp-contacts.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/wasp-rule.jpg"><source src="media/wasp-rule.mp4" type="video/mp4"></video>
+        <div class="beh-cap" id="behCap"><b></b><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        function rejectCookies() {
-            localStorage.setItem('nest_cookie_consent', 'false');
-            document.getElementById('cookieConsentBanner').style.display = 'none';
-            // Non avviare loadTrackingScript
-        }
+<!-- ================= DEPTH ================= -->
+<section class="sec" id="profondita" style="padding-top:0">
+  <div class="wrap depth">
+    <div class="rv">
+      <div class="compare" id="compare" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Colore / profondità">
+        <img id="cmpRgb" src="media/depth-touch-rgb.jpg" alt="" loading="lazy">
+        <img id="cmpMap" class="top" src="media/depth-touch-map.jpg" alt="" loading="lazy">
+        <div class="handle"></div>
+        <span class="lbl l" data-i18n="dep.l">colore</span><span class="lbl r" data-i18n="dep.r">profondità · Depth Anything V2</span>
+      </div>
+      <div class="legend"><span data-i18n="dep.far">lontano</span><i></i><span data-i18n="dep.near">vicino</span></div>
+      <div class="toggles" style="margin-top:16px" id="pairs">
+        <button class="chip on" data-pair="touch" data-i18n="dep.p1">Mani che si toccano</button>
+        <button class="chip" data-pair="overlap" data-i18n="dep.p2">Sagome che si sovrappongono</button>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow rv" data-i18n="dep.eyebrow">Contatto o sovrapposizione?</span>
+      <h2 class="rv d1" style="margin:18px 0 20px" data-i18n-html="dep.h2">Due sagome che si toccano <em>nell'immagine</em> non si toccano per forza.</h2>
+      <p class="lead rv d2" data-i18n="dep.lead">Una può stare davanti all'altra. NEST controlla ogni proposta di contatto con una stima di profondità monoculare lungo il bordo condiviso. Trascina il cursore sul fotogramma.</p>
+      <div class="metric rv d3" id="metric">
+        <div class="row"><header><span data-i18n="dep.m1">Precisione del «contatto»</span><b data-i18n="dep.m1v">0,67 → 0,90</b></header><div class="mbar"><i class="a" data-w="67"></i><i class="b" data-w="90"></i></div></div>
+        <div class="row"><header><span data-i18n="dep.m2">Richiamo</span><b data-i18n="dep.m2v">1,00 → 0,79</b></header><div class="mbar"><i class="a" data-w="100"></i><i class="b" data-w="79"></i></div></div>
+      </div>
+      <p class="note rv d4" data-i18n="dep.note">85 episodi da video di gorilla in uno zoo, giudicati da tre fotogrammi ciascuno da un unico valutatore (un assistente IA usato durante lo sviluppo, non un primatologo). Barra grigia: senza profondità; verde: con profondità.</p>
+    </div>
+  </div>
+</section>
 
-        // === UI Interactions ===
+<!-- ================= REPLICATION ================= -->
+<section class="sec" id="replica" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i18n="rep.eyebrow">Banco di prova · Legan, Vogt e Sheehan 2023</span>
+      <h2 class="rv d1" data-i18n-html="rep.h2">Abbiamo rifatto un articolo pubblicato,<br><em>partendo dai video grezzi.</em></h2>
+      <p class="lead rv d2" data-i18n="rep.lead">Sei fondatrici di Polistes fuscatus filmate per 320 s prima e dopo la presentazione di una conspecifica morta, e in un altro giorno di un bastoncino nudo. 36 video importati in un passo, pose importate da SLEAP, celle del favo proposte da SAM 3, test di Wilcoxon appaiato esatto. Il risultato pubblicato torna.</p>
+    </div>
+    <div class="rep">
+      <div class="rv">
+        <div class="rep-media"><video data-auto muted loop playsinline preload="none" poster="media/wasp-beforeafter.jpg"><source src="media/wasp-beforeafter.mp4" type="video/mp4"></video></div>
+        <p class="note" data-i18n="rep.vid">Stessa fondatrice, prima e dopo l'intrusa: prima ali chiuse e immobile, dopo ali aperte per quasi tutti i cinque minuti.</p>
+      </div>
+      <div class="demo rv d1">
+        <div class="toggles" id="repCond">
+          <button class="chip on" data-cond="intr" data-i18n="rep.c1">Intrusa</button>
+          <button class="chip" data-cond="dowel" data-i18n="rep.c2">Bastoncino nudo</button>
+        </div>
+        <div class="toggles" id="repPose">
+          <button class="chip on" data-pose="sleap" data-i18n="rep.p1">Pose degli autori (SLEAP)</button>
+          <button class="chip" data-pose="nest" data-i18n="rep.p2">Pose del modello addestrato in NEST</button>
+        </div>
+        <div id="repRows"></div>
+        <div class="rep-legend">
+          <span><i style="border:2px solid var(--mute)"></i><span data-i18n="rep.l1">mediana prima</span></span>
+          <span><i style="background:var(--olive)"></i><span data-i18n="rep.l2">mediana dopo</span></span>
+          <span class="mono" data-i18n="rep.l3">n = 6 nidi · Wilcoxon appaiato esatto</span>
+        </div>
+        <p class="note" data-i18n="rep.note">L'interfaccia riporta i valori e non trae conclusioni: i test non sono corretti per confronti multipli, e la pagina dei risultati lo dice.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Mobile Menu Toggle
-        function toggleMobileMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            navLinks.classList.toggle('active');
-        }
+<!-- ================= APP ================= -->
+<section class="sec" id="app" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv" data-i18n="app.eyebrow">L'applicazione</span>
+      <h2 class="rv d1" data-i18n-html="app.h2">Un solo programma.<br><em>Immagini e video, un unico database.</em></h2>
+    </div>
+    <div class="window rv">
+      <div class="window-bar"><i></i><i></i><i></i><span id="winTitle">NEST</span></div>
+      <div class="window-body" id="winBody">
+        <video class="on" muted loop playsinline preload="none" poster="media/app-bench.jpg"><source src="media/app-bench.mp4" type="video/mp4"></video>
+        <img src="media/shot-01-canvas-herbarium.jpg" alt="" loading="lazy">
+        <img src="media/shot-02-canvas-field-plot.jpg" alt="" loading="lazy">
+        <img src="media/shot-03-gallery-crabs.jpg" alt="" loading="lazy">
+        <img src="media/shot-04-bench-gorillas.jpg" alt="" loading="lazy">
+        <img src="media/shot-05-measures-polistes.jpg" alt="" loading="lazy" style="object-fit:contain">
+        <img src="media/shot-06-results-polistes.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+    <p class="shot-cap" id="shotCap"></p>
+  </div>
+</section>
 
-        // FAQ Toggle
-        function toggleFaq(element) {
-            const faqItem = element.parentElement;
-            faqItem.classList.toggle('active');
-        }
+<!-- ================= PRINCIPLES ================= -->
+<section class="sec" id="principi" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i18n="rules.eyebrow">Cinque regole</span>
+      <h2 class="rv d1" data-i18n-html="rules.h2">Valgono per ogni pulsante <em>dell'applicazione.</em></h2>
+    </div>
+    <div class="rules">
+      <article class="rule rv"><span class="big">1</span><h3 data-i18n="r1.t">Si decide sui gruppi</h3><p data-i18n="r1.p">Si nomina un gruppo di ritagli simili o si approva una coda ordinata per incertezza, invece di toccare gli elementi uno per uno.</p></article>
+      <article class="rule rv d1"><span class="big">2</span><h3 data-i18n="r2.t">I modelli propongono, le persone decidono</h3><p data-i18n="r2.p">Ogni casella, trascrizione, nome o episodio è una proposta con fonte e confidenza. Diventa dato quando una persona la accetta; la decisione resta nel registro con l'autore.</p></article>
+      <article class="rule rv d2"><span class="big">3</span><h3 data-i18n="r3.t">Ciò che manca si dichiara</h3><p data-i18n="r3.p">Buchi nelle tracce, episodi tagliati dalla fine del filmato, foto senza GPS, plot non rilevati: si registrano come mancanti, non si riempiono con stime.</p></article>
+      <article class="rule rv d3"><span class="big">4</span><h3 data-i18n="r4.t">Locale per impostazione predefinita</h3><p data-i18n="r4.p">Inferenza, addestramento e archiviazione girano sul tuo computer; i modelli linguistici in locale con Ollama. Cloud e calcolo remoto si accendono solo se lo scegli.</p></article>
+      <article class="rule rv d4"><span class="big">5</span><h3 data-i18n="r5.t">Standard al confine</h3><p data-i18n="r5.p">I risultati escono come Darwin Core Archive, Camtrap DP, BORIS, NWB o dataset YOLO/COCO: si aprono in GBIF, R, BORIS o DANDI senza convertitori fatti a mano.</p></article>
+    </div>
+  </div>
+</section>
 
-        // Newsletter Form con EmailJS
-        function handleNewsletterSubmit(event) {
-            event.preventDefault();
+<!-- ================= COMPUTE + MODELS ================= -->
+<section class="sec" id="calcolo" style="padding-top:0">
+  <div class="wrap compute">
+    <div>
+      <span class="eyebrow rv" data-i18n="cmp.eyebrow">Calcolo e modelli</span>
+      <h2 class="rv d1" style="margin:18px 0 20px" data-i18n-html="cmp.h2">Leggero sul portatile.<br><em>Potente quando serve.</em></h2>
+      <p class="lead rv d2" data-i18n="cmp.lead">L'interfaccia funziona su un normale computer, senza GPU. Addestramento, SAM 3, pose e profondità possono andare su una workstation con GPU, su Kaggle o in un pacchetto offline, sempre attraverso lo stesso contratto di lavoro.</p>
+      <ul class="feat-list rv d3">
+        <li><span data-i18n-html="cmp.f1"><b>Addestramento in coda</b> di rilevatori, segmentatori, modelli di posa e classificatori, da confrontare fianco a fianco.</span></li>
+        <li><span data-i18n-html="cmp.f2"><b>Pochi esempi bastano</b>: classificatore a prototipi o ArcFace su embedding congelati, con una classe «sconosciuto».</span></li>
+        <li><span data-i18n-html="cmp.f3"><b>Dataset da GBIF</b> con le licenze delle singole immagini: la più restrittiva passa al dataset e al modello.</span></li>
+        <li><span data-i18n-html="cmp.f4"><b>Modelli pronti</b>: SAM 3, MegaDetector, DeepFaune, SuperAnimal, Depth Anything V2, ciascuno con la sua provenienza.</span></li>
+      </ul>
+    </div>
+    <div class="cdiag rv d2" id="cdiag">
+      <svg id="cdiagSvg" aria-hidden="true"></svg>
+      <div class="cmain"><div class="cnode main" id="cnMain"><b data-i18n="cmp.n0">Il tuo computer</b><small data-i18n="cmp.n0s">interfaccia · dati · decisioni</small><div class="contract">JobSpec → JobResult</div></div></div>
+      <div class="cnodes">
+        <div class="cnode" data-n><b data-i18n="cmp.n1">Locale</b><small data-i18n="cmp.n1s">CPU o GPU della macchina</small></div>
+        <div class="cnode" data-n><b data-i18n="cmp.n2">Nodo di calcolo</b><small data-i18n="cmp.n2s">workstation GPU via SSH · SAM 3 su 320 s di video ≈ 20 min su RTX 5090</small></div>
+        <div class="cnode" data-n><b>Kaggle</b><small data-i18n="cmp.n3s">GPU in prestito, quando non ne hai una</small></div>
+        <div class="cnode" data-n><b data-i18n="cmp.n4">Pacchetto offline</b><small data-i18n="cmp.n4s">da portare dove c'è la GPU, e ritorno</small></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            const form = event.target;
-            const successMessage = document.getElementById('successMessage');
-            const errorMessage = document.getElementById('errorMessage');
+<!-- ================= STANDARDS ================= -->
+<section class="sec" id="standard" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv" data-i18n="std.eyebrow">In entrata e in uscita</span>
+      <h2 class="rv d1" data-i18n-html="std.h2">Parla <em>la lingua degli altri strumenti.</em></h2>
+    </div>
+    <div class="standards">
+      <div class="std rv"><b>Darwin Core Archive</b><span data-i18n="std.1">collezioni e rilievi, con media annotati</span><code>meta.xml · eml.xml</code></div>
+      <div class="std rv d1"><b>Camtrap DP</b><span data-i18n="std.2">fototrappole, clip vuote comprese</span><code>deployments · media · observations</code></div>
+      <div class="std rv d2"><b>BORIS</b><span data-i18n="std.3">progetti di annotazione, in andata e ritorno</span><code>.boris</code></div>
+      <div class="std rv d3"><b>NWB · Movebank</b><span data-i18n="std.4">traiettorie e intervalli di comportamento</span><code>DANDI</code></div>
+      <div class="std rv"><b>YOLO · COCO</b><span data-i18n="std.5">dataset per rilevamento, segmentazione, posa</span><code>detect · segment · pose</code></div>
+      <div class="std rv d1"><b>Specify · Symbiota</b><span data-i18n="std.6">esportazioni e import dei database esistenti</span><code>CSV · XLSX · Access · SQLite</code></div>
+      <div class="std rv d2"><b>DeepLabCut · SLEAP</b><span data-i18n="std.7">pose importate e confrontate con quelle di NEST</span><code>CSV · H5</code></div>
+    </div>
+  </div>
+</section>
 
-            successMessage.classList.remove('show');
-            errorMessage.classList.remove('show');
+<!-- ================= ART ================= -->
+<section class="sec" id="arte" style="padding-top:0">
+  <div class="wrap art">
+    <div class="art-media rv"><video data-auto muted loop playsinline preload="none" poster="media/art.jpg"><source src="media/art.mp4" type="video/mp4"></video></div>
+    <div>
+      <span class="eyebrow rv" data-i18n="art.eyebrow">Oltre la biologia</span>
+      <h2 class="rv d1" style="margin:18px 0 20px" data-i18n-html="art.h2">Anche un quadro <em>è una collezione di oggetti.</em></h2>
+      <p class="lead rv d2" data-i18n="art.lead">Con SAM 3 basta scrivere che cosa cercare: «tree», «person», «basket». Lo stesso Canvas che separa insetti e cartellini segmenta figure e oggetti in un dipinto dell'Ottocento, per musei d'arte, archivi e collezioni etnografiche.</p>
+    </div>
+  </div>
+</section>
 
-            emailjs.sendForm('service_mmorfpp', 'template_ijphujc', form)
-                .then((response) => {
-                    console.log('SUCCESS!', response.status, response.text);
-                    successMessage.classList.add('show');
-                    form.reset();
-                    
-                    // Traccia l'evento su Clarity se attivo (se l'utente ha accettato i cookie)
-                    if (typeof clarity === 'function') {
-                        clarity("event", "newsletter_signup");
-                    }
-                    
-                    setTimeout(() => {
-                        successMessage.classList.remove('show');
-                    }, 5000);
-                }, (error) => {
-                    console.log('FAILED...', error);
-                    errorMessage.classList.add('show');
-                    setTimeout(() => {
-                        errorMessage.classList.remove('show');
-                    }, 5000);
-                });
-        }
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="servizi" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv" data-i18n="svc.eyebrow">Come lavoriamo</span>
+      <h2 class="rv d1" data-i18n-html="svc.h2">Da soli, <em>o con noi accanto.</em></h2>
+    </div>
+    <div class="services">
+      <article class="svc rv"><span class="glyph">A</span><span class="tag" data-i18n="svc.a.tag">MODALITÀ AUTONOMA</span><h3 data-i18n="svc.a.t">Il vostro team, il nostro software</h3><p data-i18n="svc.a.p">Il personale del museo o del laboratorio usa NEST in autonomia; noi lo prepariamo sulla vostra collezione.</p>
+        <ol><li data-i18n="svc.a.1">Installazione e formazione iniziale</li><li data-i18n="svc.a.2">Configurazione del progetto: prefissi, campi Darwin Core, flussi di lavoro</li><li data-i18n="svc.a.3">Rilevatori e classificatori addestrati sui vostri esemplari</li><li data-i18n="svc.a.4">Nodo di calcolo GPU, se serve</li><li data-i18n="svc.a.5">Supporto e aggiornamenti</li></ol></article>
+      <article class="svc rv d1"><span class="glyph">B</span><span class="tag" data-i18n="svc.b.tag">SERVIZIO COMPLETO</span><h3 data-i18n="svc.b.t">Veniamo noi</h3><p data-i18n="svc.b.p">Il team NEST si occupa dell'intero processo, dalla fotografia alla consegna dei dati.</p>
+        <ol><li data-i18n="svc.b.1">Analisi preliminare della collezione o del materiale</li><li data-i18n="svc.b.2">Acquisizione in loco</li><li data-i18n="svc.b.3">Elaborazione e verifica dei dati</li><li data-i18n="svc.b.4">Consegna in Darwin Core Archive, pronto per GBIF</li><li data-i18n="svc.b.5">Supporto continuativo</li></ol></article>
+    </div>
+  </div>
+</section>
 
-        // Smooth Scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    // Chiude il menu mobile se aperto
-                    document.querySelector('.nav-links').classList.remove('active');
-                }
-            });
-        });
+<!-- ================= TEAM ================= -->
+<section class="sec" id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv" data-i18n="team.eyebrow">Il team</span>
+      <h2 class="rv d1" data-i18n-html="team.h2">I musei non sono depositi polverosi.<br><em>Sono dati che aspettano.</em></h2>
+    </div>
+    <div class="team">
+      <article class="member rv">
+        <div class="ph"><img src="media/andrea-cerofolini.jpg" alt="Andrea Cerofolini" loading="lazy"></div>
+        <div class="info"><h3>Andrea Cerofolini</h3><div class="role">Co-founder</div><p data-i18n="team.desc">Ex ricercatore al Museo La Specola di Firenze</p>
+          <a href="https://www.linkedin.com/in/andrea-cerofolini-aa287a303/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a></div>
+      </article>
+      <article class="member rv d1">
+        <div class="ph"><img src="media/michele-bertoncini.jpg" alt="Michele Bertoncini" loading="lazy"></div>
+        <div class="info"><h3>Michele Bertoncini</h3><div class="role">Co-founder</div><p data-i18n="team.desc">Ex ricercatore al Museo La Specola di Firenze</p>
+          <a href="https://www.linkedin.com/in/michele-bertoncini-73b7871bb/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-        // Header shadow on scroll
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.1)';
-            } else {
-                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
-            }
-        });
+<!-- ================= BETA ================= -->
+<section class="sec" id="beta" style="padding-top:0">
+  <div class="wrap">
+    <div class="beta rv">
+      <video data-auto muted loop playsinline preload="none" poster="media/window.jpg"><source src="media/window.mp4" type="video/mp4"></video>
+      <span class="eyebrow" data-i18n="beta.eyebrow">Programma beta</span>
+      <h2 data-i18n-html="beta.h2">Porta la tua collezione, il tuo rilievo, <em>i tuoi video.</em></h2>
+      <p class="lead" data-i18n="beta.lead">Lavoriamo con un piccolo gruppo di musei e laboratori. Lasciaci un indirizzo: ti scriviamo per una demo sul tuo materiale e per l'accesso alla beta.</p>
+      <form class="form" id="betaForm">
+        <input type="email" name="user_email" required data-i18n-ph="beta.ph" placeholder="La tua email" aria-label="Email">
+        <button type="submit" class="btn btn-primary" data-i18n="beta.go">Richiedi accesso</button>
+      </form>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </div>
+  </div>
+</section>
 
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow rv" data-i18n="faq.eyebrow">Domande frequenti</span></div>
+    <div class="faq rv">
+      <details><summary data-i18n="faq.q1">Che materiale posso elaborare?</summary><p data-i18n="faq.a1">Cassette entomologiche, fogli d'erbario, singoli esemplari con i loro cartellini, foto di plot e da drone, video di laboratorio, di nidi, di zoo e di fototrappole. Anche collezioni non biologiche, come dipinti e oggetti, con la segmentazione da testo di SAM 3.</p></details>
+      <details><summary data-i18n="faq.q2">Serve una connessione a internet?</summary><p data-i18n="faq.a2">No. Inferenza, addestramento e archivio sono locali, e i modelli linguistici girano sul computer con Ollama. Modelli cloud, condivisione dei progetti e calcolo remoto sono opzionali e si attivano esplicitamente.</p></details>
+      <details><summary data-i18n="faq.q3">Serve una GPU?</summary><p data-i18n="faq.a3">No: l'interfaccia gira su Windows, macOS e Linux con 8 GB di RAM (16 consigliati). Una GPU è utile per addestramento, SAM 3 e modelli linguistici locali, e può essere sostituita da un nodo di calcolo remoto o da Kaggle.</p></details>
+      <details><summary data-i18n="faq.q4">L'intelligenza artificiale decide al posto mio?</summary><p data-i18n="faq.a4">No. Ogni uscita di un modello è una proposta con la sua fonte e la sua confidenza; diventa dato solo quando una persona la accetta o la corregge, e la decisione resta in un registro che non si cancella. Il testo letto dal cartellino si conserva sempre, accanto ai campi interpretati.</p></details>
+      <details><summary data-i18n="faq.q5">Posso importare i dati che ho già?</summary><p data-i18n="faq.a5">Sì: CSV, XLSX, Darwin Core Archive, esportazioni di Specify e Symbiota, database relazionali Access e SQLite mappati su Darwin Core; per i video, progetti BORIS, pose DeepLabCut e SLEAP, tracce di altri strumenti.</p></details>
+      <details><summary data-i18n="faq.q6">Si può lavorare in più persone?</summary><p data-i18n="faq.a6">Sì. I progetti si possono condividere e modificare insieme, con un registro delle attività campo per campo da cui si annulla una singola modifica. Foto e database restano sulla macchina di ciascuno.</p></details>
+      <details><summary data-i18n="faq.q7">È già disponibile?</summary><p data-i18n="faq.a7">NEST è in sviluppo attivo e lo usiamo su materiale reale. Gli installatori non sono ancora stati validati da cima a fondo su una macchina pulita: per questo, per ora, lavoriamo con gruppi beta che seguiamo di persona.</p></details>
+    </div>
+  </div>
+</section>
 
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // ERRORE RIMOSSO QUI
-                    entry.target.style.animation = entry.target.dataset.animation || 'fadeInUp 0.6s forwards';
-                }
-            });
-        }, observerOptions);
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand"><span class="brand-mark"><img src="icons/logo.png" alt=""></span>NEST</a>
+        <p data-i18n="foot.p">Neural Extraction for Specimens Tagging. Dati di biodiversità da foto e video, verificati da persone.</p>
+      </div>
+      <div class="credits">
+        <h4 data-i18n="foot.credits">Fonti delle immagini e dei video</h4>
+        <ul>
+          <li data-i18n-html="cr.1">Gorilla: video di Something About Gorillas («The Shabani Group»), Wikimedia Commons, CC BY 3.0. Contorni, pose e profondità calcolati da NEST.</li>
+          <li data-i18n-html="cr.2">Vespe: video e tracciamento SLEAP di Legan, Vogt e Sheehan (2023), <i>Ecology and Evolution</i> 13: e10436, Zenodo 6582229, CC BY 4.0.</li>
+          <li data-i18n-html="cr.3">Erbario: <i>Quercus pubescens</i>, GJO 0099640, Universalmuseum Joanneum, Graz; <a href="https://www.gbif.org/occurrence/2560349919" target="_blank" rel="noopener">GBIF 2560349919</a>, CC BY 4.0.</li>
+          <li data-i18n="cr.4">Granchi: foto di un rilievo in mangrovia usate per sviluppare il flusso di campo.</li>
+          <li data-i18n="cr.5">Dipinto: Francesco Gioli, «Contadine in Toscana», pubblico dominio.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 NEST</span><span data-i18n="foot.tag">Rendiamo ogni collezione un patrimonio accessibile al mondo.</span></div>
+  </div>
+</footer>
 
-        const animatedElements = document.querySelectorAll('.feature-card, .process-step, .workflow-card');
-        animatedElements.forEach((el, index) => {
-            el.style.opacity = '0';
-            let delay = (index % 3) * 0.1;
-            el.dataset.animation = `fadeInUp 0.6s ${delay}s forwards`;
-            observer.observe(el);
-        });
-    </script>
+<div class="cookie" id="cookie" role="dialog" aria-live="polite">
+  <h4 data-i18n="ck.t">Cookie di analisi</h4>
+  <p data-i18n="ck.p">Con il tuo consenso usiamo Microsoft Clarity per capire come viene usato il sito. Dati anonimi; puoi rifiutare senza perdere nulla.</p>
+  <div class="row"><button class="btn btn-primary" id="ckYes" data-i18n="ck.y">Accetta</button><button class="btn btn-ghost" id="ckNo" data-i18n="ck.n">Rifiuta</button></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<script src="media/data.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>
