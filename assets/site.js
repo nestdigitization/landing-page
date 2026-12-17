@@ -13,7 +13,7 @@
      i18n
      ========================================================= */
   const EN = {
-    "nav.what": "What it does", "nav.demo": "Try it", "nav.video": "Video", "nav.rules": "Principles", "nav.services": "Services", "nav.team": "Team", "nav.cta": "Beta access",
+    "nav.what": "What it does", "nav.demo": "Try it", "nav.video": "Video", "nav.rules": "Principles", "nav.services": "Services", "nav.team": "Who we are", "nav.cta": "Beta access",
     "hero.hud": "SAM 3 · one outline per individual · KIY / SHA", "hero.hud2": "outlines computed by NEST",
     "hero.eyebrow": "Biodiversity data from photos and video",
     "hero.h1a": "From images", "hero.h1b": "<em>to data.</em>",
@@ -51,6 +51,13 @@
     "beh.t2": "Joining tracks", "beh.t2s": "When the tracker loses a wasp and finds it again, it gives it a new name. Here all the foundress's fragments are joined with a single decision.",
     "beh.t3": "Finding contacts", "beh.t3s": "Foundress and intruder on the comb, with the cells found by SAM 3. If the two outlines come closer than a set threshold, NEST suggests a “contact”.",
     "beh.t4": "Checking the rule", "beh.t4s": "The distance between the two wasps runs under the video. Where it drops below the line, the foundress is on the intruder.",
+    "beh.t5": "Bee in an arena", "beh.t5s": "A single bee filmed from above. The line is the path of the last few seconds.",
+    "beh.t6": "Beetle", "beh.t6s": "A fungus beetle feeding: the outline includes the legs as well.",
+    "beh.t7": "Reef fish", "beh.t7s": "Banner fish overlapping and turning, each with its own track.",
+    "beh.t8": "Elephants", "beh.t8s": "A herd crossing the road. The outlines stay separate even when one animal walks in front of another.",
+    "beh.t9": "Wild boar", "beh.t9s": "Adults and young on a lawn between houses: nineteen tracks in the same shot.",
+    "beh.t10": "Sage-grouse", "beh.t10s": "A displaying male: the outline follows the inflating chest and the tail feathers.",
+    "beh.t11": "Protists", "beh.t11s": "Vorticella under the microscope, one track per cell.",
     "dep.l": "colour", "dep.r": "depth · Depth Anything V2", "dep.far": "far", "dep.near": "near",
     "dep.p1": "Hands touching", "dep.p2": "Outlines overlapping",
     "dep.eyebrow": "Depth",
@@ -70,20 +77,14 @@
     "app.tour": "Guided tour",
     "app.note": "Real data, produced by NEST's models: 17 butterflies from the Natural History Museum in London (photos CC BY 4.0, records on GBIF), a mangrove crab survey, Shabani and Kiyomasa (video CC BY 3.0), the wasps of Legan et al. 2023 (CC BY 4.0). Decisions made in the demo stay in this page.",
     "rules.eyebrow": "Principles", "rules.h2": "Development <em>rules</em>",
-    "r1.t": "Decide by group", "r1.p": "A whole group of similar crops is named at once, or a queue ordered by uncertainty is approved, without opening items one by one.",
-    "r2.t": "Models propose, people decide", "r2.p": "Boxes, transcriptions, names and bouts come with the model's source and confidence. They enter the data when someone accepts them, and the log records who did.",
-    "r3.t": "Missing data is declared", "r3.p": "A gap in a track, a bout cut off by the end of a clip, a photo without GPS, an unsurveyed plot: NEST marks them as missing and does not fill them with estimates.",
-    "r4.t": "Work stays local", "r4.p": "Models, training and storage stay on the computer in use, including language models, which run through Ollama. Cloud and remote computation are off unless explicitly enabled.",
-    "r5.t": "Standard formats", "r5.p": "Results are exported as Darwin Core Archive, Camtrap DP, BORIS, NWB or YOLO/COCO datasets. They open in GBIF, R, BORIS or DANDI without having to write a converter.",
+    "r1.t": "Speed", "r1.p": "A whole group of similar crops is named at once, or a queue ordered by uncertainty is approved, without opening items one by one.",
+    "r2.t": "Reliability", "r2.p": "Boxes, transcriptions, names and bouts come with the model's source and confidence. They enter the data when someone accepts them, and the log records who did.",
+    "r3.t": "Caution", "r3.p": "A gap in a track, a bout cut off by the end of a clip, a photo without GPS, an unsurveyed plot: NEST marks them as missing and does not fill them with estimates.",
+    "r4.t": "Privacy", "r4.p": "Models, training and storage stay on the computer in use if the user so wishes, including language models, which run through Ollama. Cloud and remote computation are off unless explicitly enabled.",
+    "r5.t": "Reproducibility", "r5.p": "Results are exported as Darwin Core Archive, Camtrap DP, BORIS, NWB or YOLO/COCO datasets. They open in GBIF, R, BORIS or DANDI without having to write a converter.",
     "cmp.eyebrow": "Computation and models", "cmp.h2": "Where the models <em>run</em>",
-    "cmp.lead": "The interface runs on an ordinary computer, without a GPU. Training, SAM 3, pose and depth can be sent to a GPU workstation, to Kaggle, or out in a package to be carried to another machine. Jobs always leave and come back in the same format.",
-    "cmp.f1": "<b>Queued training</b> of detectors, segmenters, pose models and classifiers, which can then be compared with each other.",
-    "cmp.f2": "<b>Classifiers from a few examples</b>, prototype-based or ArcFace on frozen embeddings, with an “unknown” class.",
-    "cmp.f3": "<b>Datasets from GBIF</b> with the licence of each image. The most restrictive one applies to the dataset and the model.",
-    "cmp.f4": "<b>Ready-made models</b>: SAM 3, MegaDetector, DeepFaune, SuperAnimal, Depth Anything V2. Each one says where it comes from.",
-    "cmp.n0": "Work computer", "cmp.n0s": "interface · data · decisions", "cmp.n1": "Local", "cmp.n1s": "the machine's own CPU or GPU",
-    "cmp.n2": "Compute node", "cmp.n2s": "GPU workstation over SSH · SAM 3 on a 320 s video ≈ 20 min on an RTX 5090",
-    "cmp.n3s": "a borrowed GPU, if none is available on site", "cmp.n4": "Offline package", "cmp.n4s": "carried to the GPU, results brought back",
+    "cmp.lead": "NEST runs on an ordinary laptop, without a GPU. Heavier jobs, such as training models or segmenting videos, can be handed to a more powerful external computer: the results then come back into the program.",
+    "cmp.n0": "Laptop", "cmp.n0s": "interface, data, decisions", "cmp.go": "photos and videos", "cmp.back": "results", "cmp.n1": "External computing", "cmp.n1s": "optional, for heavy jobs",
     "std.eyebrow": "In and out", "std.h2": "Formats it <em>reads and writes</em>",
     "std.1": "collections and surveys, with annotated media", "std.2": "camera traps, empty clips included", "std.3": "annotation projects, both ways", "std.4": "trajectories and behavioural intervals", "std.5": "datasets for detection, segmentation, pose", "std.6": "exports and imports of existing databases", "std.7": "poses imported and compared with NEST's own",
     "art.eyebrow": "Outside biology", "art.h2": "It works <em>on paintings too</em>",
@@ -93,7 +94,7 @@
     "svc.a.1": "Installation and initial training", "svc.a.2": "Project setup: prefixes, Darwin Core fields, workflows", "svc.a.3": "Detectors and classifiers trained on the collection's own specimens", "svc.a.4": "A GPU compute node, if needed", "svc.a.5": "Support and updates",
     "svc.b.tag": "FULL SERVICE", "svc.b.t": "Run by the NEST team", "svc.b.p": "The NEST team handles the whole process, from the photographs to the data delivery.",
     "svc.b.1": "Preliminary assessment of the collection or material", "svc.b.2": "On-site acquisition", "svc.b.3": "Processing and verification of the data", "svc.b.4": "Delivery as a Darwin Core Archive, ready for GBIF", "svc.b.5": "Ongoing support",
-    "team.eyebrow": "People", "team.h2": "The team",
+    "team.h2": "Who we are",
     "team.desc": "Former fellow at La Specola Museum, Florence",
     "beta.eyebrow": "Beta programme", "beta.h2": "Beta <em>access</em>",
     "beta.lead": "The beta is open to a small group of museums and labs. An email address is enough to request a demo on one's own material and access to the program.",
@@ -110,6 +111,7 @@
     "foot.credits": "Sources of images and video",
     "cr.1": "Gorillas: videos by Something About Gorillas (“The Shabani Group”), Wikimedia Commons, CC BY 3.0. Outlines, poses and depth computed by NEST.",
     "cr.2": "Wasps: videos and SLEAP tracking by Legan, Vogt and Sheehan (2023), <i>Ecology and Evolution</i> 13: e10436, Zenodo 6582229, CC BY 4.0.",
+    "cr.6": "Other animals: bee, video by Andrea Cerofolini; from Wikimedia Commons, <a href=\"https://commons.wikimedia.org/wiki/File:Blue_fungus_beetle_(Cypherotylus_californicus).webm\" target=\"_blank\" rel=\"noopener\">beetle</a>: Katja Schulz, <a href=\"https://creativecommons.org/licenses/by/2.0/\" target=\"_blank\" rel=\"noopener\">CC BY 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Tropical_Fish_Banner_Fish_on_Coral_Reef.webm\" target=\"_blank\" rel=\"noopener\">fish</a>: underwatercam, <a href=\"https://creativecommons.org/licenses/by/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY 3.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:A_herd_of_elephant_of_Hoollongapar_Gibbon_Sanctuary,_Jorhat_-_Assam.webm\" target=\"_blank\" rel=\"noopener\">elephants</a>: কুমুদ ঘোষ, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Wild_boars_in_Berlin-Spandau_01.webm\" target=\"_blank\" rel=\"noopener\">wild boar</a>: Leonhard Lenz, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a> (same licence for the clip); <a href=\"https://commons.wikimedia.org/wiki/File:Sage_Grouse_in_Lek_(16711544364).webm\" target=\"_blank\" rel=\"noopener\">sage-grouse</a>: BLM Oregon &amp; Washington, public domain; <a href=\"https://commons.wikimedia.org/wiki/File:%D0%A1%D1%83%D0%B2%D0%BE%D0%B9%D0%BA%D0%B8.webm\" target=\"_blank\" rel=\"noopener\">Vorticella</a>: Alexander Klepnev, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Videos trimmed and resized; outlines computed by NEST with SAM 3, with errors on elephants and Vorticella corrected by hand.",
     "cr.3": "Herbarium: <i>Quercus pubescens</i>, GJO 0099640, Universalmuseum Joanneum, Graz; <a href=\"https://www.gbif.org/occurrence/2560349919\" target=\"_blank\" rel=\"noopener\">GBIF 2560349919</a>, CC BY 4.0.",
     "cr.4": "Crabs: photographs from a mangrove survey used to develop the field workflow.",
     "cr.5": "Painting: Francesco Gioli, “Peasant women in Tuscany”, public domain.",
@@ -151,7 +153,14 @@
         ["SAM 3 · Bench · sessione «Window»", "Un contorno per animale, ognuno con il suo nome (KIY, SHA, M-01). Sotto, la riga dell'etogramma «Social play» si riempie mentre il video scorre."],
         ["SAM 3 · identità", "Ogni colore è un frammento di traccia: il tracciatore ha perso la vespa e l'ha ritrovata con un nome nuovo. Qui vengono assegnati tutti allo stesso individuo."],
         ["Interazioni", "Celle del favo proposte da SAM 3 (C1–C16), tracce della fondatrice e dell'intrusa. La distanza fra i due contorni viene misurata nel tempo."],
-        ["Costruttore di misure", "In alto, la distanza fra le due vespe in lunghezze del corpo; sotto, la stessa distanza nei cinque minuti con la soglia della regola. I tratti verdi diventano proposte «CON»."]
+        ["Costruttore di misure", "In alto, la distanza fra le due vespe in lunghezze del corpo; sotto, la stessa distanza nei cinque minuti con la soglia della regola. I tratti verdi diventano proposte «CON»."],
+        ["SAM 3 · parola «bee»", "Contorno e percorso dell'ape, a velocità doppia."],
+        ["SAM 3 · parola «beetle»", "Cypherotylus californicus su un fungo, in Arizona."],
+        ["SAM 3 · parola «fish»", "Pesci bandiera su una barriera corallina. Anche la telecamera si muove."],
+        ["SAM 3 · parola «elephant»", "Elefanti asiatici vicino al santuario di Hoollongapar, in Assam."],
+        ["SAM 3 · parola «wild boar»", "Un gruppo di cinghiali a Berlino-Spandau."],
+        ["SAM 3 · parola «bird»", "Centrocercus urophasianus in un'arena di parata, in Oregon."],
+        ["SAM 3 · parole «bell-shaped cell»", "Vorticelle in contrasto interferenziale, obiettivo 20×."]
       ],
       measures: [["Apertura delle ali", "°"], ["Angolo fra le antenne", "°"], ["Distanza percorsa dalla testa", "px"], ["Distanza percorsa dal torace", "px"]],
       sent: "Richiesta inviata. La risposta arriverà via email.", fail: "Invio non riuscito. È possibile riprovare più tardi.", sending: "Invio…"
@@ -188,7 +197,14 @@
         ["SAM 3 · Bench · session “Window”", "One outline per animal, each with its own name (KIY, SHA, M-01). Underneath, the “Social play” row of the ethogram fills in as the video plays."],
         ["SAM 3 · identity", "Each colour is a track fragment: the tracker lost the wasp and found it again under a new name. Here they are all assigned to the same individual."],
         ["Interactions", "Comb cells proposed by SAM 3 (C1–C16), traces of the foundress and the intruder. The distance between the two outlines is measured over time."],
-        ["Measure builder", "At the top, the distance between the two wasps in body lengths; below, the same distance over five minutes with the rule's threshold. The green stretches become “CON” proposals."]
+        ["Measure builder", "At the top, the distance between the two wasps in body lengths; below, the same distance over five minutes with the rule's threshold. The green stretches become “CON” proposals."],
+        ["SAM 3 · word “bee”", "Outline and path of the bee, at double speed."],
+        ["SAM 3 · word “beetle”", "Cypherotylus californicus on a mushroom, in Arizona."],
+        ["SAM 3 · word “fish”", "Banner fish on a coral reef. The camera moves too."],
+        ["SAM 3 · word “elephant”", "Asian elephants near the Hoollongapar sanctuary, in Assam."],
+        ["SAM 3 · word “wild boar”", "A group of wild boar in Berlin-Spandau."],
+        ["SAM 3 · word “bird”", "Centrocercus urophasianus on a lek, in Oregon."],
+        ["SAM 3 · words “bell-shaped cell”", "Vorticella in differential interference contrast, 20× objective."]
       ],
       measures: [["Wing angle", "°"], ["Antennal angle", "°"], ["Head distance travelled", "px"], ["Thorax distance travelled", "px"]],
       sent: "Request sent. A reply will arrive by email.", fail: "Sending failed. Please try again later.", sending: "Sending…"
@@ -608,27 +624,6 @@
     $$("#repCond .chip").forEach(b => b.addEventListener("click", () => { cond = b.dataset.cond; $$("#repCond .chip").forEach(c => c.classList.toggle("on", c === b)); draw(); }));
     $$("#repPose .chip").forEach(b => b.addEventListener("click", () => { pose = b.dataset.pose; $$("#repPose .chip").forEach(c => c.classList.toggle("on", c === b)); draw(); }));
     onLang.push(draw);
-  })();
-
-  /* =========================================================
-     Compute diagram connectors
-     ========================================================= */
-  (() => {
-    const box = $("#cdiag"), svg = $("#cdiagSvg"), main = $("#cnMain"); if (!box) return;
-    const ns = $$("[data-n]", box);
-    function draw() {
-      const b = box.getBoundingClientRect(), m = main.getBoundingClientRect();
-      const narrow = innerWidth <= 960;
-      svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
-      const sx = narrow ? m.left + m.width / 2 - b.left : m.right - b.left, sy = narrow ? m.bottom - b.top : m.top + m.height / 2 - b.top;
-      svg.innerHTML = ns.map((n, i) => {
-        const r = n.getBoundingClientRect(), ex = narrow ? r.left + r.width / 2 - b.left : r.left - b.left, ey = narrow ? r.top - b.top : r.top + r.height / 2 - b.top;
-        const d = narrow ? `M${sx},${sy} C${sx},${(sy + ey) / 2} ${ex},${(sy + ey) / 2} ${ex},${ey}` : `M${sx},${sy} C${(sx + ex) / 2},${sy} ${(sx + ex) / 2},${ey} ${ex},${ey}`;
-        return `<path d="${d}"/><circle r="3.5" fill="#b2cc86"><animateMotion dur="${2.2 + i * 0.35}s" repeatCount="indefinite" path="${d}"/></circle>`;
-      }).join("");
-    }
-    new ResizeObserver(draw).observe(box); addEventListener("resize", draw);
-    onLang.push(() => requestAnimationFrame(draw));
   })();
 
   /* =========================================================

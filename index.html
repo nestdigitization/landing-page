@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=8">
+  <link rel="stylesheet" href="assets/site.css?v=9">
   <link rel="stylesheet" href="assets/mock.css?v=3">
 </head>
 <body>
@@ -27,7 +27,7 @@
     <li><a href="#comportamento" data-i18n="nav.video">Video</a></li>
     <li><a href="#principi" data-i18n="nav.rules">Principi</a></li>
     <li><a href="#servizi" data-i18n="nav.services">Servizi</a></li>
-    <li><a href="#team" data-i18n="nav.team">Team</a></li>
+    <li><a href="#team" data-i18n="nav.team">Chi siamo</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
   <div class="nav-right">
@@ -211,12 +211,26 @@
         <button class="beh-tab" data-v="1"><b data-i18n="beh.t2">Riunire le tracce</b><small data-i18n="beh.t2s">Quando il tracciatore perde una vespa e la ritrova, le dà un nome nuovo. Qui tutti i frammenti della fondatrice si riuniscono con una sola decisione.</small><i class="prog"></i></button>
         <button class="beh-tab" data-v="2"><b data-i18n="beh.t3">Trovare i contatti</b><small data-i18n="beh.t3s">Fondatrice e intrusa sul favo, con le celle trovate da SAM 3. Se i due contorni si avvicinano oltre una certa soglia, NEST propone un «contatto».</small><i class="prog"></i></button>
         <button class="beh-tab" data-v="3"><b data-i18n="beh.t4">Controllare la regola</b><small data-i18n="beh.t4s">Sotto il video scorre la distanza fra le due vespe. Dove scende sotto la linea, la fondatrice è sull'intrusa.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="4"><b data-i18n="beh.t5">Ape in arena</b><small data-i18n="beh.t5s">Una sola ape ripresa dall'alto. La linea è il percorso degli ultimi secondi.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="5"><b data-i18n="beh.t6">Coleottero</b><small data-i18n="beh.t6s">Un coleottero dei funghi mentre mangia: il contorno comprende anche le zampe.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="6"><b data-i18n="beh.t7">Pesci di barriera</b><small data-i18n="beh.t7s">Pesci bandiera che si sovrappongono e si girano, ciascuno con la propria traccia.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="7"><b data-i18n="beh.t8">Elefanti</b><small data-i18n="beh.t8s">Un branco attraversa la strada. I contorni restano separati anche quando un animale passa davanti a un altro.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="8"><b data-i18n="beh.t9">Cinghiali</b><small data-i18n="beh.t9s">Adulti e piccoli in un prato fra le case: diciannove tracce nella stessa inquadratura.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="9"><b data-i18n="beh.t10">Gallo della salvia</b><small data-i18n="beh.t10s">Un maschio in parata: il contorno segue il petto che si gonfia e le penne della coda.</small><i class="prog"></i></button>
+        <button class="beh-tab" data-v="10"><b data-i18n="beh.t11">Protisti</b><small data-i18n="beh.t11s">Vorticelle al microscopio, una traccia per ogni cellula.</small><i class="prog"></i></button>
       </div>
       <div class="beh-stage" id="behStage">
         <video muted playsinline preload="none" poster="media/window.jpg" class="on"><source src="media/window.mp4" type="video/mp4"></video>
         <video muted playsinline preload="none" poster="media/wasp-traces.jpg"><source src="media/wasp-traces.mp4" type="video/mp4"></video>
         <video muted playsinline preload="none" poster="media/wasp-contacts.jpg"><source src="media/wasp-contacts.mp4" type="video/mp4"></video>
         <video muted playsinline preload="none" poster="media/wasp-rule.jpg"><source src="media/wasp-rule.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/anim-ape.jpg"><source src="media/anim-ape.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/anim-coleottero.jpg"><source src="media/anim-coleottero.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/anim-pesci.jpg"><source src="media/anim-pesci.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/anim-elefanti.jpg"><source src="media/anim-elefanti.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/anim-cinghiali.jpg"><source src="media/anim-cinghiali.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/anim-gallo.jpg"><source src="media/anim-gallo.mp4" type="video/mp4"></video>
+        <video muted playsinline preload="none" poster="media/anim-vorticelle.jpg"><source src="media/anim-vorticelle.mp4" type="video/mp4"></video>
         <div class="beh-cap" id="behCap"><b></b><span></span></div>
       </div>
     </div>
@@ -325,22 +339,19 @@
     <div>
       <span class="eyebrow rv" data-i18n="cmp.eyebrow">Calcolo e modelli</span>
       <h2 class="rv d1" style="margin:18px 0 20px" data-i18n-html="cmp.h2">Dove girano <em>i modelli</em></h2>
-      <p class="lead rv d2" data-i18n="cmp.lead">L'interfaccia gira su un computer normale, senza GPU. Addestramento, SAM 3, pose e profondità si possono mandare a una workstation con GPU, a Kaggle o in un pacchetto da portare su un'altra macchina. I lavori partono e tornano sempre nello stesso formato.</p>
-      <ul class="feat-list rv d3">
-        <li><span data-i18n-html="cmp.f1"><b>Addestramento in coda</b> di rilevatori, segmentatori, modelli di posa e classificatori, che poi si possono confrontare fra loro.</span></li>
-        <li><span data-i18n-html="cmp.f2"><b>Classificatori da pochi esempi</b>, a prototipi o con ArcFace su embedding congelati, con una classe «sconosciuto».</span></li>
-        <li><span data-i18n-html="cmp.f3"><b>Dataset da GBIF</b> con la licenza di ogni immagine. Al dataset e al modello si applica la più restrittiva.</span></li>
-        <li><span data-i18n-html="cmp.f4"><b>Modelli già pronti</b>: SAM 3, MegaDetector, DeepFaune, SuperAnimal, Depth Anything V2. Per ognuno è indicato da dove viene.</span></li>
-      </ul>
+      <p class="lead rv d2" data-i18n="cmp.lead">NEST funziona su un normale portatile, senza GPU. I lavori più pesanti, come l'addestramento dei modelli o la segmentazione dei video, si possono affidare a un computer esterno più potente: i risultati tornano poi nel programma.</p>
     </div>
-    <div class="cdiag rv d2" id="cdiag">
-      <svg id="cdiagSvg" aria-hidden="true"></svg>
-      <div class="cmain"><div class="cnode main" id="cnMain"><b data-i18n="cmp.n0">Postazione di lavoro</b><small data-i18n="cmp.n0s">interfaccia · dati · decisioni</small><div class="contract">JobSpec → JobResult</div></div></div>
-      <div class="cnodes">
-        <div class="cnode" data-n><b data-i18n="cmp.n1">Locale</b><small data-i18n="cmp.n1s">CPU o GPU della macchina</small></div>
-        <div class="cnode" data-n><b data-i18n="cmp.n2">Nodo di calcolo</b><small data-i18n="cmp.n2s">workstation GPU via SSH · SAM 3 su 320 s di video ≈ 20 min su RTX 5090</small></div>
-        <div class="cnode" data-n><b>Kaggle</b><small data-i18n="cmp.n3s">GPU in prestito, se in sede non c'è</small></div>
-        <div class="cnode" data-n><b data-i18n="cmp.n4">Pacchetto offline</b><small data-i18n="cmp.n4s">si porta dove c'è la GPU e si riportano i risultati</small></div>
+    <div class="calc rv d2">
+      <div class="calc-n">
+        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="18" y="22" width="60" height="40" rx="5"/><path d="M8 70h80l-5 7a4 4 0 0 1-3 1H16a4 4 0 0 1-3-1z"/><path class="thin" d="M28 50l10-11 8 8 7-9 15 14"/></svg>
+        <b data-i18n="cmp.n0">Portatile</b><small data-i18n="cmp.n0s">interfaccia, dati, decisioni</small>
+      </div>
+      <div class="calc-l" aria-hidden="true">
+        <span data-i18n="cmp.go">foto e video</span><i></i><i class="back"></i><span data-i18n="cmp.back">risultati</span>
+      </div>
+      <div class="calc-n">
+        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="24" y="24" width="48" height="48" rx="7"/><rect class="core" x="37" y="37" width="22" height="22" rx="3"/><path d="M36 24V12M48 24V12M60 24V12M36 84V72M48 84V72M60 84V72M24 36H12M24 48H12M24 60H12M84 36H72M84 48H72M84 60H72"/></svg>
+        <b data-i18n="cmp.n1">Calcolo esterno</b><small data-i18n="cmp.n1s">facoltativo, per i lavori pesanti</small>
       </div>
     </div>
   </div>
@@ -397,8 +408,7 @@
 <section class="sec" id="team" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow rv" data-i18n="team.eyebrow">Persone</span>
-      <h2 class="rv d1" data-i18n-html="team.h2">Il team</h2>
+      <h2 class="rv d1" data-i18n-html="team.h2">Chi siamo</h2>
     </div>
     <div class="team">
       <article class="member rv">
@@ -460,6 +470,7 @@
         <ul>
           <li data-i18n-html="cr.1">Gorilla: video di Something About Gorillas («The Shabani Group»), Wikimedia Commons, CC BY 3.0. Contorni, pose e profondità calcolati da NEST.</li>
           <li data-i18n-html="cr.2">Vespe: video e tracciamento SLEAP di Legan, Vogt e Sheehan (2023), <i>Ecology and Evolution</i> 13: e10436, Zenodo 6582229, CC BY 4.0.</li>
+          <li data-i18n-html="cr.6">Altri animali: ape, video di Andrea Cerofolini; da Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Blue_fungus_beetle_(Cypherotylus_californicus).webm" target="_blank" rel="noopener">coleottero</a>: Katja Schulz, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Tropical_Fish_Banner_Fish_on_Coral_Reef.webm" target="_blank" rel="noopener">pesci</a>: underwatercam, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:A_herd_of_elephant_of_Hoollongapar_Gibbon_Sanctuary,_Jorhat_-_Assam.webm" target="_blank" rel="noopener">elefanti</a>: কুমুদ ঘোষ, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Wild_boars_in_Berlin-Spandau_01.webm" target="_blank" rel="noopener">cinghiali</a>: Leonhard Lenz, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (stessa licenza per la clip); <a href="https://commons.wikimedia.org/wiki/File:Sage_Grouse_in_Lek_(16711544364).webm" target="_blank" rel="noopener">gallo della salvia</a>: BLM Oregon &amp; Washington, pubblico dominio; <a href="https://commons.wikimedia.org/wiki/File:%D0%A1%D1%83%D0%B2%D0%BE%D0%B9%D0%BA%D0%B8.webm" target="_blank" rel="noopener">vorticelle</a>: Alexander Klepnev, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Video accorciati e ridimensionati; contorni calcolati da NEST con SAM 3, con gli errori su elefanti e vorticelle corretti a mano.</li>
           <li data-i18n-html="cr.3">Erbario: <i>Quercus pubescens</i>, GJO 0099640, Universalmuseum Joanneum, Graz; <a href="https://www.gbif.org/occurrence/2560349919" target="_blank" rel="noopener">GBIF 2560349919</a>, CC BY 4.0.</li>
           <li data-i18n="cr.4">Granchi: foto di un rilievo in mangrovia usate per sviluppare il flusso di campo.</li>
           <li data-i18n="cr.5">Dipinto: Francesco Gioli, «Contadine in Toscana», pubblico dominio.</li>
@@ -478,7 +489,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script src="media/data.js?v=3"></script>
-<script src="assets/site.js?v=7"></script>
+<script src="assets/site.js?v=8"></script>
 <script src="media/mock-data.js?v=1"></script>
 <script src="assets/mock.js?v=6"></script>
 </body>
