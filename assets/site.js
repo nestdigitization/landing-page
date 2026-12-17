@@ -16,7 +16,7 @@
     "nav.what": "What it does", "nav.demo": "Try it", "nav.video": "Video", "nav.rules": "Principles", "nav.services": "Services", "nav.team": "Team", "nav.cta": "Beta access",
     "hero.hud": "SAM 3 · one outline per individual · KIY / SHA", "hero.hud2": "outlines computed by NEST",
     "hero.eyebrow": "Biodiversity data from photos and video",
-    "hero.h1a": "From pixels", "hero.h1b": "<em>to data.</em>",
+    "hero.h1a": "From images", "hero.h1b": "<em>to data.</em>",
     "hero.lead": "NEST is a program for getting data out of museum drawers, herbarium sheets, field surveys and animal videos. It finds specimens, reads labels and follows animals in footage; results are checked and corrected in the same program. It runs locally, even without internet.",
     "hero.rot": "Works with:", "hero.cta1": "Interactive demo", "hero.cta2": "Videos",
     "mq.1": "insect drawers", "mq.10": "deer", "mq.2": "herbarium sheets", "mq.7": "zoo gorillas", "mq.3": "handwritten labels", "mq.11": "wolves and foxes", "mq.4": "mangrove plots", "mq.12": "elephants and zebras", "mq.5": "drone images", "mq.13": "birds", "mq.6": "Polistes nests", "mq.14": "wild boar", "mq.15": "shells", "mq.8": "camera traps", "mq.16": "bears", "mq.17": "mice in arenas", "mq.18": "skulls and skeletons", "mq.19": "fish in aquaria", "mq.9": "paintings",
