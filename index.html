@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEST · Dati di biodiversità da foto e video</title>
-  <meta name="description" content="Un programma per ricavare dati da foto e video di cassette museali, fogli d'erbario, rilievi di campo e comportamento animale. Gira sul tuo computer, anche senza internet.">
+  <meta name="description" content="Un programma per ricavare dati da foto e video di cassette museali, fogli d'erbario, rilievi di campo e comportamento animale. Funziona in locale, anche senza internet.">
   <meta property="og:title" content="NEST · Dati di biodiversità da foto e video">
   <meta property="og:description" content="Un programma desktop per collezioni, rilievi di campo e video di comportamento.">
   <meta property="og:image" content="media/hero.jpg">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=7">
+  <link rel="stylesheet" href="assets/site.css?v=8">
   <link rel="stylesheet" href="assets/mock.css?v=3">
 </head>
 <body>
@@ -35,7 +35,7 @@
       <button type="button" data-lang="it" class="on">IT</button>
       <button type="button" data-lang="en">EN</button>
     </div>
-    <a href="#beta" class="btn btn-primary" data-i18n="nav.cta">Entra nella beta</a>
+    <a href="#beta" class="btn btn-primary" data-i18n="nav.cta">Accesso alla beta</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
@@ -54,17 +54,11 @@
   <div class="wrap hero-inner">
     <span class="eyebrow" data-i18n="hero.eyebrow">Dati di biodiversità da foto e video</span>
     <h1><span class="line"><span data-i18n="hero.h1a">Dalle foto</span></span><span class="line"><span data-i18n-html="hero.h1b"><em>ai dati.</em></span></span></h1>
-    <p class="lead" data-i18n="hero.lead">NEST è un programma per chi lavora con cassette museali, fogli d'erbario, rilievi di campo o video di animali. Trova gli esemplari, legge i cartellini, segue gli animali nei filmati e poi ti fa controllare il risultato. Gira sul tuo computer, anche senza internet.</p>
+    <p class="lead" data-i18n="hero.lead">NEST è un programma per ricavare dati da cassette museali, fogli d'erbario, rilievi di campo e video di animali. Individua gli esemplari, legge i cartellini e segue gli animali nei filmati; i risultati si controllano e si correggono nello stesso programma. Funziona in locale, anche senza internet.</p>
     <div class="rotator"><span data-i18n="hero.rot">Funziona con:</span> <b id="rotWord">gorilla</b></div>
     <div class="hero-cta">
-      <a href="#collezioni" class="btn btn-primary"><span data-i18n="hero.cta1">Prova la demo</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-      <a href="#comportamento" class="btn btn-ghost"><span data-i18n="hero.cta2">Guarda i video</span> <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
-    </div>
-    <div class="hero-stats">
-      <div><strong data-count="63">0</strong><span data-i18n="hero.s1">granchi trovati in una sola foto da 45 megapixel</span></div>
-      <div><strong data-count="36">0</strong><span data-i18n="hero.s2">video di vespe, con cui abbiamo rifatto le analisi di un articolo pubblicato</span></div>
-      <div><strong data-i18n="hero.s3n">0,67 → 0,90</strong><span data-i18n="hero.s3">precisione nel riconoscere i contatti fra gorilla, senza e con la stima della profondità</span></div>
-      <div><strong data-count="7">0</strong><span data-i18n="hero.s4">famiglie di formati standard in entrata e in uscita, da Darwin Core a NWB</span></div>
+      <a href="#collezioni" class="btn btn-primary"><span data-i18n="hero.cta1">Demo interattiva</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a href="#comportamento" class="btn btn-ghost"><span data-i18n="hero.cta2">Video</span> <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
@@ -72,8 +66,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span data-i18n="mq.1">cassette entomologiche</span><span data-i18n="mq.2">fogli d'erbario</span><span data-i18n="mq.3">cartellini scritti a mano</span><span data-i18n="mq.4">plot di mangrovia</span><span data-i18n="mq.5">immagini da drone</span><span data-i18n="mq.6">nidi di Polistes</span><span data-i18n="mq.7">gorilla allo zoo</span><span data-i18n="mq.8">fototrappole</span><span data-i18n="mq.9">dipinti</span>
-    <span data-i18n="mq.1">cassette entomologiche</span><span data-i18n="mq.2">fogli d'erbario</span><span data-i18n="mq.3">cartellini scritti a mano</span><span data-i18n="mq.4">plot di mangrovia</span><span data-i18n="mq.5">immagini da drone</span><span data-i18n="mq.6">nidi di Polistes</span><span data-i18n="mq.7">gorilla allo zoo</span><span data-i18n="mq.8">fototrappole</span><span data-i18n="mq.9">dipinti</span>
+    <span data-i18n="mq.1">cassette entomologiche</span><span data-i18n="mq.10">cervi e caprioli</span><span data-i18n="mq.2">fogli d'erbario</span><span data-i18n="mq.7">gorilla allo zoo</span><span data-i18n="mq.3">cartellini scritti a mano</span><span data-i18n="mq.11">lupi e volpi</span><span data-i18n="mq.4">plot di mangrovia</span><span data-i18n="mq.12">elefanti e zebre</span><span data-i18n="mq.5">immagini da drone</span><span data-i18n="mq.13">uccelli</span><span data-i18n="mq.6">nidi di Polistes</span><span data-i18n="mq.14">cinghiali</span><span data-i18n="mq.15">conchiglie</span><span data-i18n="mq.8">fototrappole</span><span data-i18n="mq.16">orsi</span><span data-i18n="mq.17">topi in arena</span><span data-i18n="mq.18">crani e scheletri</span><span data-i18n="mq.19">pesci in acquario</span><span data-i18n="mq.9">dipinti</span>
+    <span data-i18n="mq.1">cassette entomologiche</span><span data-i18n="mq.10">cervi e caprioli</span><span data-i18n="mq.2">fogli d'erbario</span><span data-i18n="mq.7">gorilla allo zoo</span><span data-i18n="mq.3">cartellini scritti a mano</span><span data-i18n="mq.11">lupi e volpi</span><span data-i18n="mq.4">plot di mangrovia</span><span data-i18n="mq.12">elefanti e zebre</span><span data-i18n="mq.5">immagini da drone</span><span data-i18n="mq.13">uccelli</span><span data-i18n="mq.6">nidi di Polistes</span><span data-i18n="mq.14">cinghiali</span><span data-i18n="mq.15">conchiglie</span><span data-i18n="mq.8">fototrappole</span><span data-i18n="mq.16">orsi</span><span data-i18n="mq.17">topi in arena</span><span data-i18n="mq.18">crani e scheletri</span><span data-i18n="mq.19">pesci in acquario</span><span data-i18n="mq.9">dipinti</span>
   </div>
 </div>
 
@@ -82,8 +76,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow rv" data-i18n="mat.eyebrow">Collezioni, campo, comportamento</span>
-      <h2 class="rv d1" data-i18n-html="mat.h2">Che cosa <em>ci puoi fare</em></h2>
-      <p class="lead rv d2" data-i18n="mat.lead">I modelli fanno una prima passata su foto e video, ma qualcuno deve comunque controllare il risultato, ed è lì che se ne va il tempo. NEST serve a fare più in fretta quel controllo e a ricordare chi ha deciso che cosa.</p>
+      <h2 class="rv d1" data-i18n-html="mat.h2">Ambiti <em>di utilizzo</em></h2>
+      <p class="lead rv d2" data-i18n="mat.lead">NEST analizza foto e video con modelli di riconoscimento e raccoglie i risultati in un unico database. Ogni risultato si può controllare e correggere, e di ogni decisione resta registrato l'autore.</p>
     </div>
     <div class="materials">
       <a class="mat rv" href="#collezioni">
@@ -92,7 +86,7 @@
         <div class="mat-body">
           <span class="num">01 · <span data-i18n="mat.c1k">COLLEZIONI</span></span>
           <h3 data-i18n="mat.c1t">Esemplari museali</h3>
-          <p data-i18n="mat.c1p">Da una cassetta o da un foglio d'erbario ottieni una scheda per ogni esemplare: ritaglio, numero di catalogo, cartellini trascritti, campi Darwin Core e storia delle determinazioni.</p>
+          <p data-i18n="mat.c1p">Da una cassetta o da un foglio d'erbario si ricava una scheda per ogni esemplare: ritaglio, numero di catalogo, cartellini trascritti, campi Darwin Core e storia delle determinazioni.</p>
           <ul><li>YOLO</li><li>OCR · TrOCR · VLM</li><li>Darwin Core</li><li>GBIF</li></ul>
         </div>
       </a>
@@ -102,7 +96,7 @@
         <div class="mat-body">
           <span class="num">02 · <span data-i18n="mat.c2k">CAMPO</span></span>
           <h3 data-i18n="mat.c2t">Rilievi sul campo</h3>
-          <p data-i18n="mat.c2p">Foto di plot e da drone, anche molto grandi. Dai un nome a interi gruppi di ritagli simili e ottieni le tabelle plot × taxon con le densità. I plot vuoti restano distinti da quelli non rilevati.</p>
+          <p data-i18n="mat.c2p">Foto di plot e da drone, anche molto grandi. I nomi si assegnano a interi gruppi di ritagli simili; ne risultano tabelle plot × taxon con le densità. I plot vuoti restano distinti da quelli non rilevati.</p>
           <ul><li>SAM 3</li><li>DINOv2 / v3</li><li>k-means sferico</li><li>GSD</li></ul>
         </div>
       </a>
@@ -112,7 +106,7 @@
         <div class="mat-body">
           <span class="num">03 · <span data-i18n="mat.c3k">COMPORTAMENTO</span></span>
           <h3 data-i18n="mat.c3t">Video di comportamento</h3>
-          <p data-i18n="mat.c3p">Video di arene, nidi, zoo e fototrappole. NEST segue gli animali, ne stima la posa e propone gli episodi per l'etogramma; poi puoi confrontare le condizioni con i test statistici. Da ogni riga dell'analisi si torna ai fotogrammi.</p>
+          <p data-i18n="mat.c3p">Video di arene, nidi, zoo e fototrappole. NEST segue gli animali, ne stima la posa e propone gli episodi per l'etogramma; le condizioni si confrontano poi con test statistici. Da ogni riga dell'analisi si torna ai fotogrammi.</p>
           <ul><li>SAM 3.1</li><li>YOLO-pose</li><li>SuperAnimal</li><li>BORIS · NWB</li></ul>
         </div>
       </a>
@@ -126,7 +120,7 @@
     <div class="sec-head">
       <span class="eyebrow rv" data-i18n="herb.eyebrow">Prova 1 · Collezioni</span>
       <h2 class="rv d1" data-i18n-html="herb.h2">Un foglio d'erbario,<br><em>dalla foto al record per GBIF</em></h2>
-      <p class="lead rv d2" data-i18n="herb.lead">Il foglio è dell'Herbarium GJO di Graz e lo abbiamo elaborato con NEST. Contorno, caselle, righello e trascrizione sono quelli usciti dal programma, errori compresi. Al quinto passo li correggi tu.</p>
+      <p class="lead rv d2" data-i18n="herb.lead">Il foglio è dell'Herbarium GJO di Graz ed è stato elaborato con NEST. Contorno, caselle, righello e trascrizione sono quelli usciti dal programma, errori compresi. Al quinto passo si possono correggere.</p>
     </div>
 
     <div class="demo rv">
@@ -156,7 +150,7 @@
     <div class="sec-head">
       <span class="eyebrow rv" data-i18n="plot.eyebrow">Prova 2 · Campo</span>
       <h2 class="rv d1" data-i18n-html="plot.h2">Sessantatré granchi<br><em>in una foto sola</em></h2>
-      <p class="lead rv d2" data-i18n="plot.lead">È la foto di un plot in mangrovia, 8192 × 5464 pixel. NEST la elabora a piena risoluzione, divisa in tasselli che si sovrappongono, e poi unisce i risultati: un granchio a cavallo fra due tasselli viene contato una volta sola. Passa il mouse sulla foto per ingrandirla.</p>
+      <p class="lead rv d2" data-i18n="plot.lead">È la foto di un plot in mangrovia, 8192 × 5464 pixel. NEST la elabora a piena risoluzione, divisa in tasselli che si sovrappongono, e poi unisce i risultati: un granchio a cavallo fra due tasselli viene contato una volta sola. Passando il mouse sulla foto compare una lente.</p>
     </div>
     <div class="demo rv">
       <div class="demo-bar">
@@ -183,7 +177,7 @@
         <div>
           <span class="eyebrow" data-i18n="gal.eyebrow">Galleria</span>
           <h3 style="margin-top:12px" data-i18n-html="gal.h3">93 ritagli <em>in 7 gruppi</em></h3>
-          <p class="note" style="margin-top:8px" data-i18n="gal.note">Sono ritagli veri del progetto, raggruppati per somiglianza con DINOv2 e con lo stesso k-means sferico che usa NEST. Scegli un gruppo e dagli un nome: vale per tutti i ritagli che contiene.</p>
+          <p class="note" style="margin-top:8px" data-i18n="gal.note">Sono ritagli veri del progetto, raggruppati per somiglianza con DINOv2 e con lo stesso k-means sferico usato da NEST. Il nome dato a un gruppo vale per tutti i ritagli che contiene.</p>
         </div>
         <div class="gstats">
           <div><b id="gNamed">0</b><span data-i18n="gal.s1">ritagli determinati</span></div>
@@ -209,7 +203,7 @@
     <div class="sec-head">
       <span class="eyebrow rv" data-i18n="beh.eyebrow">Video · Comportamento</span>
       <h2 class="rv d1" data-i18n-html="beh.h2">Dal video <em>alle statistiche</em></h2>
-      <p class="lead rv d2" data-i18n="beh.lead">Tracce, pose ed etogramma stanno nella stessa vista. SAM 3 segue il contorno degli animali per tutto il video e tu dici a quale individuo appartiene ogni traccia. Per i comportamenti imposti delle regole su distanze e angoli, e NEST ti propone gli episodi da controllare.</p>
+      <p class="lead rv d2" data-i18n="beh.lead">Tracce, pose ed etogramma stanno nella stessa vista. SAM 3 segue il contorno degli animali per tutto il video e le tracce si assegnano ai singoli individui. Per i comportamenti si impostano regole su distanze e angoli, da cui NEST ricava gli episodi da controllare.</p>
     </div>
     <div class="beh rv">
       <div class="beh-tabs" id="behTabs">
@@ -248,7 +242,7 @@
     <div>
       <span class="eyebrow rv" data-i18n="dep.eyebrow">Profondità</span>
       <h2 class="rv d1" style="margin:18px 0 20px" data-i18n-html="dep.h2">Distinguere un contatto <em>da una sovrapposizione</em></h2>
-      <p class="lead rv d2" data-i18n="dep.lead">In un video due animali possono sembrare a contatto anche quando uno sta davanti all'altro. Per ogni contatto proposto, NEST stima la profondità lungo il bordo che hanno in comune. Trascina il cursore per vedere la stima.</p>
+      <p class="lead rv d2" data-i18n="dep.lead">In un video due animali possono sembrare a contatto anche quando uno sta davanti all'altro. Per ogni contatto proposto, NEST stima la profondità lungo il bordo che hanno in comune. Il cursore sull'immagine mostra la stima.</p>
       <div class="metric rv d3" id="metric">
         <div class="row"><header><span data-i18n="dep.m1">Precisione del «contatto»</span><b data-i18n="dep.m1v">0,67 → 0,90</b></header><div class="mbar"><i class="a" data-w="67"></i><i class="b" data-w="90"></i></div></div>
         <div class="row"><header><span data-i18n="dep.m2">Richiamo</span><b data-i18n="dep.m2v">1,00 → 0,79</b></header><div class="mbar"><i class="a" data-w="100"></i><i class="b" data-w="79"></i></div></div>
@@ -263,8 +257,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow rv" data-i18n="rep.eyebrow">Verifica · Legan, Vogt e Sheehan 2023</span>
-      <h2 class="rv d1" data-i18n-html="rep.h2">Abbiamo rifatto le analisi<br><em>di un articolo pubblicato</em></h2>
-      <p class="lead rv d2" data-i18n="rep.lead">Nello studio, sei fondatrici di Polistes fuscatus sono filmate per 320 secondi prima e dopo la presentazione di una conspecifica morta e, in un altro giorno, di un bastoncino nudo. Siamo partiti dai 36 video grezzi, con le pose importate da SLEAP, le celle del favo proposte da SAM 3 e il test di Wilcoxon appaiato esatto. Abbiamo ritrovato il risultato pubblicato.</p>
+      <h2 class="rv d1" data-i18n-html="rep.h2">Replica delle analisi<br><em>di un articolo pubblicato</em></h2>
+      <p class="lead rv d2" data-i18n="rep.lead">Nello studio, sei fondatrici di Polistes fuscatus sono filmate per 320 secondi prima e dopo la presentazione di una conspecifica morta e, in un altro giorno, di un bastoncino nudo. L'analisi con NEST parte dai 36 video grezzi, con le pose importate da SLEAP, le celle del favo proposte da SAM 3 e il test di Wilcoxon appaiato esatto, e ritrova il risultato pubblicato.</p>
     </div>
     <div class="rep">
       <div class="rv">
@@ -286,7 +280,7 @@
           <span><i style="background:var(--olive)"></i><span data-i18n="rep.l2">mediana dopo</span></span>
           <span class="mono" data-i18n="rep.l3">n = 6 nidi · Wilcoxon appaiato esatto</span>
         </div>
-        <p class="note" data-i18n="rep.note">NEST riporta i valori e lascia a te le conclusioni. I test non sono corretti per confronti multipli: è scritto anche nella pagina dei risultati.</p>
+        <p class="note" data-i18n="rep.note">NEST riporta i valori senza trarre conclusioni. I test non sono corretti per confronti multipli: è scritto anche nella pagina dei risultati.</p>
       </div>
     </div>
   </div>
@@ -297,14 +291,14 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow rv" data-i18n="app.eyebrow">L'applicazione</span>
-      <h2 class="rv d1" data-i18n-html="app.h2">Prova NEST <em>qui nella pagina</em></h2>
-      <p class="lead rv d2" data-i18n="app.lead">È una versione ridotta, con quattro casi veri. Puoi seguire la visita guidata o cliccare dove vuoi: accettare un nome, correggere una scala, confermare un contatto, cercare nel database, vedere come sono stati addestrati i modelli.</p>
+      <h2 class="rv d1" data-i18n-html="app.h2">Demo <em>interattiva</em></h2>
+      <p class="lead rv d2" data-i18n="app.lead">È una versione ridotta dell'applicazione, con quattro casi veri. Si può seguire la visita guidata o esplorarla liberamente: accettare un nome, correggere una scala, confermare un contatto, cercare nel database, vedere come sono stati addestrati i modelli.</p>
     </div>
     <div class="window mk-win rv">
       <div class="window-bar"><i></i><i></i><i></i><span id="mkTitle">NEST</span><button type="button" class="mk-tourbtn" id="mkTourBtn" data-i18n="app.tour">Visita guidata</button></div>
       <div class="mk" id="mk"></div>
     </div>
-    <p class="shot-cap" data-i18n-html="app.note">Dati veri, prodotti dai modelli di NEST: 17 farfalle del Natural History Museum di Londra (foto CC BY 4.0, record su GBIF), un rilievo di granchi di mangrovia, Shabani e Kiyomasa (video CC BY 3.0), le vespe di Legan e coll. 2023 (CC BY 4.0). Le decisioni che prendi restano in questa pagina.</p>
+    <p class="shot-cap" data-i18n-html="app.note">Dati veri, prodotti dai modelli di NEST: 17 farfalle del Natural History Museum di Londra (foto CC BY 4.0, record su GBIF), un rilievo di granchi di mangrovia, Shabani e Kiyomasa (video CC BY 3.0), le vespe di Legan e coll. 2023 (CC BY 4.0). Le decisioni prese nella demo restano in questa pagina.</p>
   </div>
 </section>
 
@@ -313,13 +307,13 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow rv" data-i18n="rules.eyebrow">Principi</span>
-      <h2 class="rv d1" data-i18n-html="rules.h2">Le regole che seguiamo <em>nello sviluppo</em></h2>
+      <h2 class="rv d1" data-i18n-html="rules.h2">Regole <em>di sviluppo</em></h2>
     </div>
     <div class="rules">
-      <article class="rule rv"><span class="big">1</span><h3 data-i18n="r1.t">Si decide per gruppi</h3><p data-i18n="r1.p">Puoi dare un nome a un intero gruppo di ritagli simili, o approvare una coda ordinata per incertezza, senza aprire gli elementi uno per uno.</p></article>
+      <article class="rule rv"><span class="big">1</span><h3 data-i18n="r1.t">Si decide per gruppi</h3><p data-i18n="r1.p">Si dà un nome a un intero gruppo di ritagli simili, o si approva una coda ordinata per incertezza, senza aprire gli elementi uno per uno.</p></article>
       <article class="rule rv d1"><span class="big">2</span><h3 data-i18n="r2.t">I modelli propongono, le persone decidono</h3><p data-i18n="r2.p">Caselle, trascrizioni, nomi ed episodi arrivano con la fonte e la confidenza del modello. Entrano nei dati quando qualcuno li accetta, e nel registro resta scritto chi è stato.</p></article>
-      <article class="rule rv d2"><span class="big">3</span><h3 data-i18n="r3.t">Se un dato manca, lo si scrive</h3><p data-i18n="r3.p">Un buco in una traccia, un episodio tagliato dalla fine del filmato, una foto senza GPS, un plot non rilevato: NEST li segna come mancanti e non li riempie con stime.</p></article>
-      <article class="rule rv d3"><span class="big">4</span><h3 data-i18n="r4.t">Si lavora in locale</h3><p data-i18n="r4.p">Modelli, addestramento e archivio stanno sul tuo computer, compresi i modelli linguistici, che girano con Ollama. Cloud e calcolo remoto sono spenti finché non li attivi tu.</p></article>
+      <article class="rule rv d2"><span class="big">3</span><h3 data-i18n="r3.t">I dati mancanti si dichiarano</h3><p data-i18n="r3.p">Un buco in una traccia, un episodio tagliato dalla fine del filmato, una foto senza GPS, un plot non rilevato: NEST li segna come mancanti e non li riempie con stime.</p></article>
+      <article class="rule rv d3"><span class="big">4</span><h3 data-i18n="r4.t">Si lavora in locale</h3><p data-i18n="r4.p">Modelli, addestramento e archivio restano sul computer in uso, compresi i modelli linguistici, che girano con Ollama. Cloud e calcolo remoto sono disattivati, salvo scelta esplicita.</p></article>
       <article class="rule rv d4"><span class="big">5</span><h3 data-i18n="r5.t">Formati standard</h3><p data-i18n="r5.p">I risultati si esportano in Darwin Core Archive, Camtrap DP, BORIS, NWB o come dataset YOLO/COCO. Si aprono in GBIF, R, BORIS o DANDI senza dover scrivere un convertitore.</p></article>
     </div>
   </div>
@@ -333,7 +327,7 @@
       <h2 class="rv d1" style="margin:18px 0 20px" data-i18n-html="cmp.h2">Dove girano <em>i modelli</em></h2>
       <p class="lead rv d2" data-i18n="cmp.lead">L'interfaccia gira su un computer normale, senza GPU. Addestramento, SAM 3, pose e profondità si possono mandare a una workstation con GPU, a Kaggle o in un pacchetto da portare su un'altra macchina. I lavori partono e tornano sempre nello stesso formato.</p>
       <ul class="feat-list rv d3">
-        <li><span data-i18n-html="cmp.f1"><b>Addestramento in coda</b> di rilevatori, segmentatori, modelli di posa e classificatori, che poi puoi confrontare fra loro.</span></li>
+        <li><span data-i18n-html="cmp.f1"><b>Addestramento in coda</b> di rilevatori, segmentatori, modelli di posa e classificatori, che poi si possono confrontare fra loro.</span></li>
         <li><span data-i18n-html="cmp.f2"><b>Classificatori da pochi esempi</b>, a prototipi o con ArcFace su embedding congelati, con una classe «sconosciuto».</span></li>
         <li><span data-i18n-html="cmp.f3"><b>Dataset da GBIF</b> con la licenza di ogni immagine. Al dataset e al modello si applica la più restrittiva.</span></li>
         <li><span data-i18n-html="cmp.f4"><b>Modelli già pronti</b>: SAM 3, MegaDetector, DeepFaune, SuperAnimal, Depth Anything V2. Per ognuno è indicato da dove viene.</span></li>
@@ -341,12 +335,12 @@
     </div>
     <div class="cdiag rv d2" id="cdiag">
       <svg id="cdiagSvg" aria-hidden="true"></svg>
-      <div class="cmain"><div class="cnode main" id="cnMain"><b data-i18n="cmp.n0">Il tuo computer</b><small data-i18n="cmp.n0s">interfaccia · dati · decisioni</small><div class="contract">JobSpec → JobResult</div></div></div>
+      <div class="cmain"><div class="cnode main" id="cnMain"><b data-i18n="cmp.n0">Postazione di lavoro</b><small data-i18n="cmp.n0s">interfaccia · dati · decisioni</small><div class="contract">JobSpec → JobResult</div></div></div>
       <div class="cnodes">
         <div class="cnode" data-n><b data-i18n="cmp.n1">Locale</b><small data-i18n="cmp.n1s">CPU o GPU della macchina</small></div>
         <div class="cnode" data-n><b data-i18n="cmp.n2">Nodo di calcolo</b><small data-i18n="cmp.n2s">workstation GPU via SSH · SAM 3 su 320 s di video ≈ 20 min su RTX 5090</small></div>
-        <div class="cnode" data-n><b>Kaggle</b><small data-i18n="cmp.n3s">GPU in prestito, se non ne hai una</small></div>
-        <div class="cnode" data-n><b data-i18n="cmp.n4">Pacchetto offline</b><small data-i18n="cmp.n4s">lo porti dove c'è la GPU e riporti i risultati</small></div>
+        <div class="cnode" data-n><b>Kaggle</b><small data-i18n="cmp.n3s">GPU in prestito, se in sede non c'è</small></div>
+        <div class="cnode" data-n><b data-i18n="cmp.n4">Pacchetto offline</b><small data-i18n="cmp.n4s">si porta dove c'è la GPU e si riportano i risultati</small></div>
       </div>
     </div>
   </div>
@@ -378,7 +372,7 @@
     <div>
       <span class="eyebrow rv" data-i18n="art.eyebrow">Fuori dalla biologia</span>
       <h2 class="rv d1" style="margin:18px 0 20px" data-i18n-html="art.h2">Funziona anche <em>con i quadri</em></h2>
-      <p class="lead rv d2" data-i18n="art.lead">A SAM 3 scrivi che cosa cercare, per esempio «tree», «person» o «basket». Qui lo abbiamo provato su un dipinto dell'Ottocento, nello stesso Canvas che usiamo per insetti e cartellini. Può servire a musei d'arte, archivi e collezioni etnografiche.</p>
+      <p class="lead rv d2" data-i18n="art.lead">A SAM 3 si indica a parole che cosa cercare, per esempio «tree», «person» o «basket». Nel video, un dipinto dell'Ottocento elaborato nello stesso Canvas usato per insetti e cartellini. Può servire a musei d'arte, archivi e collezioni etnografiche.</p>
     </div>
   </div>
 </section>
@@ -388,12 +382,12 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow rv" data-i18n="svc.eyebrow">Servizi</span>
-      <h2 class="rv d1" data-i18n-html="svc.h2">Due modi <em>di lavorare con noi</em></h2>
+      <h2 class="rv d1" data-i18n-html="svc.h2">Modalità <em>di collaborazione</em></h2>
     </div>
     <div class="services">
-      <article class="svc rv"><span class="glyph">A</span><span class="tag" data-i18n="svc.a.tag">MODALITÀ AUTONOMA</span><h3 data-i18n="svc.a.t">Lo usate voi</h3><p data-i18n="svc.a.p">Il personale del museo o del laboratorio lavora con NEST da solo. Noi lo prepariamo sulla vostra collezione e vi aiutiamo a partire.</p>
-        <ol><li data-i18n="svc.a.1">Installazione e formazione iniziale</li><li data-i18n="svc.a.2">Configurazione del progetto: prefissi, campi Darwin Core, flussi di lavoro</li><li data-i18n="svc.a.3">Rilevatori e classificatori addestrati sui vostri esemplari</li><li data-i18n="svc.a.4">Nodo di calcolo GPU, se serve</li><li data-i18n="svc.a.5">Supporto e aggiornamenti</li></ol></article>
-      <article class="svc rv d1"><span class="glyph">B</span><span class="tag" data-i18n="svc.b.tag">SERVIZIO COMPLETO</span><h3 data-i18n="svc.b.t">Veniamo noi</h3><p data-i18n="svc.b.p">Ci occupiamo noi di tutto, dalle fotografie alla consegna dei dati.</p>
+      <article class="svc rv"><span class="glyph">A</span><span class="tag" data-i18n="svc.a.tag">MODALITÀ AUTONOMA</span><h3 data-i18n="svc.a.t">Gestione interna</h3><p data-i18n="svc.a.p">Il personale del museo o del laboratorio lavora con NEST in autonomia, dopo la configurazione sulla collezione e una formazione iniziale.</p>
+        <ol><li data-i18n="svc.a.1">Installazione e formazione iniziale</li><li data-i18n="svc.a.2">Configurazione del progetto: prefissi, campi Darwin Core, flussi di lavoro</li><li data-i18n="svc.a.3">Rilevatori e classificatori addestrati sugli esemplari della collezione</li><li data-i18n="svc.a.4">Nodo di calcolo GPU, se serve</li><li data-i18n="svc.a.5">Supporto e aggiornamenti</li></ol></article>
+      <article class="svc rv d1"><span class="glyph">B</span><span class="tag" data-i18n="svc.b.tag">SERVIZIO COMPLETO</span><h3 data-i18n="svc.b.t">Gestione affidata al team NEST</h3><p data-i18n="svc.b.p">Il team NEST segue l'intero processo, dalle fotografie alla consegna dei dati.</p>
         <ol><li data-i18n="svc.b.1">Analisi preliminare della collezione o del materiale</li><li data-i18n="svc.b.2">Acquisizione in loco</li><li data-i18n="svc.b.3">Elaborazione e verifica dei dati</li><li data-i18n="svc.b.4">Consegna in Darwin Core Archive, pronto per GBIF</li><li data-i18n="svc.b.5">Supporto continuativo</li></ol></article>
     </div>
   </div>
@@ -403,18 +397,18 @@
 <section class="sec" id="team" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow rv" data-i18n="team.eyebrow">Il team</span>
-      <h2 class="rv d1" data-i18n-html="team.h2">Chi siamo</h2>
+      <span class="eyebrow rv" data-i18n="team.eyebrow">Persone</span>
+      <h2 class="rv d1" data-i18n-html="team.h2">Il team</h2>
     </div>
     <div class="team">
       <article class="member rv">
         <div class="ph"><img src="media/andrea-cerofolini.jpg" alt="Andrea Cerofolini" loading="lazy"></div>
-        <div class="info"><h3>Andrea Cerofolini</h3><div class="role">Co-founder</div><p data-i18n="team.desc">Ex ricercatore al Museo La Specola di Firenze</p>
+        <div class="info"><h3>Andrea Cerofolini</h3><p data-i18n="team.desc">Ex borsista al Museo La Specola di Firenze</p>
           <a href="https://www.linkedin.com/in/andrea-cerofolini-aa287a303/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a></div>
       </article>
       <article class="member rv d1">
         <div class="ph"><img src="media/michele-bertoncini.jpg" alt="Michele Bertoncini" loading="lazy"></div>
-        <div class="info"><h3>Michele Bertoncini</h3><div class="role">Co-founder</div><p data-i18n="team.desc">Ex ricercatore al Museo La Specola di Firenze</p>
+        <div class="info"><h3>Michele Bertoncini</h3><p data-i18n="team.desc">Ex borsista al Museo La Specola di Firenze</p>
           <a href="https://www.linkedin.com/in/michele-bertoncini-73b7871bb/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a></div>
       </article>
     </div>
@@ -427,11 +421,11 @@
     <div class="beta rv">
       <video data-auto muted loop playsinline preload="none" poster="media/window.jpg"><source src="media/window.mp4" type="video/mp4"></video>
       <span class="eyebrow" data-i18n="beta.eyebrow">Programma beta</span>
-      <h2 data-i18n-html="beta.h2">Vuoi provarlo <em>sul tuo materiale?</em></h2>
-      <p class="lead" data-i18n="beta.lead">Per ora lavoriamo con un piccolo gruppo di musei e laboratori. Lasciaci la tua email: ti scriviamo per organizzare una demo sul tuo materiale e darti accesso alla beta.</p>
+      <h2 data-i18n-html="beta.h2">Accesso <em>alla beta</em></h2>
+      <p class="lead" data-i18n="beta.lead">La beta è aperta a un piccolo gruppo di musei e laboratori. Lasciando un indirizzo email si può richiedere una demo sul proprio materiale e l'accesso al programma.</p>
       <form class="form" id="betaForm">
-        <input type="email" name="user_email" required data-i18n-ph="beta.ph" placeholder="La tua email" aria-label="Email">
-        <button type="submit" class="btn btn-primary" data-i18n="beta.go">Richiedi accesso</button>
+        <input type="email" name="user_email" required data-i18n-ph="beta.ph" placeholder="Indirizzo email" aria-label="Email">
+        <button type="submit" class="btn btn-primary" data-i18n="beta.go">Richiesta di accesso</button>
       </form>
       <div class="form-msg" id="formMsg" role="status"></div>
     </div>
@@ -443,13 +437,13 @@
   <div class="wrap">
     <div class="sec-head center"><span class="eyebrow rv" data-i18n="faq.eyebrow">Domande frequenti</span></div>
     <div class="faq rv">
-      <details><summary data-i18n="faq.q1">Che materiale posso elaborare?</summary><p data-i18n="faq.a1">Cassette entomologiche, fogli d'erbario, singoli esemplari con i loro cartellini, foto di plot e da drone, video di laboratorio, di nidi, di zoo e di fototrappole. Con SAM 3 si può usare anche su dipinti e oggetti: scrivi che cosa cercare e lui ne traccia il contorno.</p></details>
-      <details><summary data-i18n="faq.q2">Serve una connessione a internet?</summary><p data-i18n="faq.a2">No. Modelli, addestramento e archivio stanno sul tuo computer, e anche i modelli linguistici girano lì, con Ollama. Se ti servono, puoi attivare modelli cloud, condivisione dei progetti e calcolo remoto.</p></details>
-      <details><summary data-i18n="faq.q3">Serve una GPU?</summary><p data-i18n="faq.a3">No. L'interfaccia gira su Windows, macOS e Linux con 8 GB di RAM, meglio se 16. La GPU aiuta con l'addestramento, SAM 3 e i modelli linguistici locali; se non ce l'hai, puoi usare un nodo di calcolo remoto o Kaggle.</p></details>
-      <details><summary data-i18n="faq.q4">L'intelligenza artificiale decide al posto mio?</summary><p data-i18n="faq.a4">No. Il modello fa una proposta, con la sua fonte e la sua confidenza, e tu la accetti o la correggi. Ogni decisione resta in un registro che non si cancella. Anche il testo letto dal cartellino si conserva sempre, accanto ai campi interpretati.</p></details>
-      <details><summary data-i18n="faq.q5">Posso importare i dati che ho già?</summary><p data-i18n="faq.a5">Sì. Per le collezioni: CSV, XLSX, Darwin Core Archive, esportazioni di Specify e Symbiota, database Access e SQLite mappati su Darwin Core. Per i video: progetti BORIS, pose DeepLabCut e SLEAP, tracce di altri strumenti.</p></details>
-      <details><summary data-i18n="faq.q6">Si può lavorare in più persone?</summary><p data-i18n="faq.a6">Sì. Potete condividere un progetto e modificarlo insieme. Il registro delle attività segna ogni campo cambiato e permette di annullare una singola modifica. Foto e database restano sul computer di ciascuno.</p></details>
-      <details><summary data-i18n="faq.q7">È già disponibile?</summary><p data-i18n="faq.a7">Non per tutti. Lo stiamo ancora sviluppando e lo usiamo già su materiale reale, ma non abbiamo ancora provato gli installatori da cima a fondo su una macchina pulita. Per ora lo diamo a gruppi beta che seguiamo di persona.</p></details>
+      <details><summary data-i18n="faq.q1">Che materiale si può elaborare?</summary><p data-i18n="faq.a1">Cassette entomologiche, fogli d'erbario, singoli esemplari con i loro cartellini, foto di plot e da drone, video di laboratorio, di nidi, di zoo e di fototrappole. Con SAM 3 si possono elaborare anche dipinti e oggetti: basta indicare a parole che cosa cercare.</p></details>
+      <details><summary data-i18n="faq.q2">Serve una connessione a internet?</summary><p data-i18n="faq.a2">No. Modelli, addestramento e archivio sono in locale, compresi i modelli linguistici, che girano con Ollama. Modelli cloud, condivisione dei progetti e calcolo remoto sono opzionali.</p></details>
+      <details><summary data-i18n="faq.q3">Serve una GPU?</summary><p data-i18n="faq.a3">No. L'interfaccia gira su Windows, macOS e Linux con 8 GB di RAM, meglio se 16. La GPU aiuta con l'addestramento, SAM 3 e i modelli linguistici locali; in alternativa si può usare un nodo di calcolo remoto o Kaggle.</p></details>
+      <details><summary data-i18n="faq.q4">L'intelligenza artificiale decide da sola?</summary><p data-i18n="faq.a4">No. Il modello fa una proposta, con la sua fonte e la sua confidenza, che va accettata o corretta da una persona. Ogni decisione resta in un registro che non si cancella. Anche il testo letto dal cartellino si conserva sempre, accanto ai campi interpretati.</p></details>
+      <details><summary data-i18n="faq.q5">Si possono importare dati già esistenti?</summary><p data-i18n="faq.a5">Sì. Per le collezioni: CSV, XLSX, Darwin Core Archive, esportazioni di Specify e Symbiota, database Access e SQLite mappati su Darwin Core. Per i video: progetti BORIS, pose DeepLabCut e SLEAP, tracce di altri strumenti.</p></details>
+      <details><summary data-i18n="faq.q6">Si può lavorare in più persone?</summary><p data-i18n="faq.a6">Sì. Un progetto si può condividere e modificare in più persone. Il registro delle attività segna ogni campo cambiato e permette di annullare una singola modifica. Foto e database restano sul computer di ciascuno.</p></details>
+      <details><summary data-i18n="faq.q7">È già disponibile?</summary><p data-i18n="faq.a7">Non per tutti. NEST è in sviluppo ed è già usato su materiale reale, ma gli installatori non sono ancora stati provati da cima a fondo su una macchina pulita. Per ora è distribuito a gruppi beta seguiti di persona.</p></details>
     </div>
   </div>
 </section>
@@ -478,14 +472,14 @@
 
 <div class="cookie" id="cookie" role="dialog" aria-live="polite">
   <h4 data-i18n="ck.t">Cookie di analisi</h4>
-  <p data-i18n="ck.p">Se accetti, usiamo Microsoft Clarity per capire come viene usato il sito. I dati sono anonimi. Se rifiuti, il sito funziona lo stesso.</p>
+  <p data-i18n="ck.p">Con il consenso, il sito usa Microsoft Clarity per raccogliere dati anonimi sull'uso delle pagine. Senza consenso funziona allo stesso modo.</p>
   <div class="row"><button class="btn btn-primary" id="ckYes" data-i18n="ck.y">Accetta</button><button class="btn btn-ghost" id="ckNo" data-i18n="ck.n">Rifiuta</button></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script src="media/data.js?v=3"></script>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 <script src="media/mock-data.js?v=1"></script>
-<script src="assets/mock.js?v=5"></script>
+<script src="assets/mock.js?v=6"></script>
 </body>
 </html>

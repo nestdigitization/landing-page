@@ -244,7 +244,7 @@
         <section><div class="mk-kpis"><div><b>${CR.length}</b><span>${T("granchi segmentati", "crabs segmented")}</span></div><div><b>${nin}</b><span>${T("dentro il telaio", "inside the frame")}</span></div><div><b class="mk-miss">?</b><span>${T("area: sconosciuta", "area: unknown")}</span></div></div>
           <p class="mk-tip">${T("Non c'è una scala a terra e mancano i dati del drone: l'area è sconosciuta e la densità non si calcola.", "There is no scale on the ground and no drone data: the area is unknown, so no density is computed.")}</p></section>
         <section><h5>${T("Granchio selezionato", "Selected crab")}</h5>${c ? `<div class="mk-kv"><span>n.</span><b>${c.i + 1}</b></div><div class="mk-kv"><span>${T("Confidenza", "Confidence")}</span><b>${pct(c.c, 1)}</b></div><div class="mk-kv"><span>${T("Nel telaio", "In the frame")}</span><b>${yes(c.inside)}</b></div><div class="mk-kv"><span>${T("Area", "Area")}</span><b>${c.area.toLocaleString(en() ? "en-GB" : "it-IT")} px²</b><small>${T("in mm² solo con una scala", "in mm² only with a scale")}</small></div>`
-          : `<p class="mk-tip">${T("Clicca un contorno sulla foto.", "Click an outline on the photo.")}</p>`}</section>
+          : `<p class="mk-tip">${T("I dati compaiono con un clic su un contorno.", "Clicking an outline shows its data.")}</p>`}</section>
       </aside>
     </div>`;
   }
@@ -253,7 +253,7 @@
     if (!G) return "";
     const named = groups.reduce((s, g, i) => s + (S.gNames[i] ? g.length : 0), 0), dec = Object.keys(S.gNames).length;
     return `<div class="mk-gal">
-      <p class="mk-lead">${G.items.length} ${T("ritagli raggruppati in", "crops grouped into")} ${G.k} ${T("gruppi da", "groups by")} ${esc(G.encoder)}. ${T("Seleziona un gruppo e dagli un nome: vale per tutti i suoi ritagli.", "Select a group and name it: the name applies to all of its crops.")} <b>${named} ${T("ritagli nominati con", "crops named with")} ${dec} ${T("decisioni", "decisions")}</b></p>
+      <p class="mk-lead">${G.items.length} ${T("ritagli raggruppati in", "crops grouped into")} ${G.k} ${T("gruppi da", "groups by")} ${esc(G.encoder)}. ${T("Il nome dato a un gruppo vale per tutti i suoi ritagli.", "The name given to a group applies to all of its crops.")} <b>${named} ${T("ritagli nominati con", "crops named with")} ${dec} ${T("decisioni", "decisions")}</b></p>
       ${groups.map((g, i) => `<div class="mk-grp ${S.gSel === i ? "sel" : ""}" data-gsel="${i}"><header><b>${T("Gruppo", "Group")} ${i + 1}</b><span>${g.length} ${T("ritagli", "crops")}</span>${S.gNames[i] ? `<em class="mk-chip ok"><i>${esc(S.gNames[i])}</i></em>` : ""}</header>
         ${S.gSel === i ? `<div class="mk-row"><input class="mk-in" data-gname placeholder="${T("es. Uca annulipes", "e.g. Uca annulipes")}" value="${esc(S.gNames[i] || "")}"><button type="button" class="mk-btn pri sm" data-gassign="${i}">${T("Assegna a tutto il gruppo", "Assign to the whole group")}</button></div>` : ""}
         <div class="mk-crops sm">${g.map(it => `<span><img src="media/crabs/${it.f}" alt="" loading="lazy"></span>`).join("")}</div></div>`).join("")}
@@ -270,7 +270,7 @@
         <ul class="mk-castl"><li><i style="background:#ff9f1c"></i>SHA<span>Shabani · <i>Gorilla gorilla gorilla</i></span></li><li><i style="background:#2ec4b6"></i>KIY<span>Kiyomasa · <i>G. g. gorilla</i></span></li><li><i style="background:#9d8df1"></i>M-01<span>${T("dietro il vetro", "behind the glass")}</span></li></ul>
         <h5>${T("Verifica a vista", "Visual check")}</h5>
         <ul class="mk-legend">${Object.keys(VERD).map(k => `<li><i style="background:${VERD[k][2]}"></i>${vName(k)}</li>`).join("")}</ul>
-        <p class="mk-tip">${T("La verifica a vista sui fotogrammi è di un assistente IA (10/12/2026) ed è servita a misurare il filtro di profondità; la decisione resta tua.", "The frame-by-frame visual check was made by an AI assistant (10 Dec 2026) to measure the depth filter; the decision is yours.")}</p>
+        <p class="mk-tip">${T("La verifica a vista sui fotogrammi è di un assistente IA (10/12/2026) ed è servita a misurare il filtro di profondità; non sostituisce la decisione di una persona.", "The frame-by-frame visual check was made by an AI assistant (10 Dec 2026) to measure the depth filter; it does not replace a person's decision.")}</p>
       </aside>
       <div class="mk-player">
         <div class="mk-vid"><video id="mkGv" muted playsinline preload="none" poster="media/mock/shabani-window.jpg"><source src="media/mock/shabani-window.mp4" type="video/mp4"></video></div>
@@ -394,7 +394,7 @@
         </div>
         ${grp}
         <div class="mk-tblwrap"><table class="mk-tbl"><thead><tr>${cols.map(x => `<th data-sort="${x[0]}">${esc(x[1])}${S.db.sort && S.db.sort[0] === x[0] ? (S.db.sort[1] > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>
-          ${rows.length ? rows.slice(0, 200).map(r => `<tr>${cols.map(x => `<td>${fmtCell(r[x[0]])}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="mk-empty">${S.db.t === "log" ? T("Nessuna decisione ancora: accetta un nome o conferma un episodio.", "No decisions yet: accept a name or confirm an episode.") : T("Nessuna riga.", "No rows.")}</td></tr>`}
+          ${rows.length ? rows.slice(0, 200).map(r => `<tr>${cols.map(x => `<td>${fmtCell(r[x[0]])}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="mk-empty">${S.db.t === "log" ? T("Nessuna decisione registrata.", "No decisions recorded.") : T("Nessuna riga.", "No rows.")}</td></tr>`}
         </tbody></table></div>
         <div class="mk-dbf">${rows.length} ${T("righe", "rows")}</div>
       </div>
@@ -473,7 +473,7 @@
   function modSam() {
     return `<div class="mk-mh"><h4>SAM 3</h4><span class="mk-chip">${T("su nodo di calcolo", "on a compute node")}</span><small>Meta · ${T("prompt di testo", "text prompts")}</small></div>
       ${kpis([["gorilla", T("prompt per Shabani e Kiyomasa", "prompt for Shabani and Kiyomasa")], ["wasp", T("prompt per le vespe", "prompt for the wasps")], ["0", T("immagini di addestramento", "training images")]])}
-      <p class="mk-tip">${T("Basta scrivere che cosa cercare. NEST registra SAM 3 nel gruppo dei modelli come gli altri: ogni contorno è una proposta con fonte e confidenza.", "You just write what to look for. NEST registers SAM 3 in the model pool like any other: every outline is a proposal with source and confidence.")}</p>
+      <p class="mk-tip">${T("Basta indicare a parole che cosa cercare. NEST registra SAM 3 nel gruppo dei modelli come gli altri: ogni contorno è una proposta con fonte e confidenza.", "It is enough to say in words what to look for. NEST registers SAM 3 in the model pool like any other: every outline is a proposal with source and confidence.")}</p>
       <button type="button" class="mk-btn" data-gogor>${T("Vedi i contorni sul video", "See the outlines on the video")} →</button>`;
   }
 
@@ -623,29 +623,29 @@
   const iPar = BF.findIndex(b => b.g.genus === "Iphiclides"), iPap = BF.findIndex(b => b.g.genus === "Papilio");
   const STEPS = () => [
     { go() { Object.assign(S, { mode: "img", bf: 0, lab: -1 }); S.proj.img = "bf"; S.tab.bf = "canvas"; S.lay = { poly: true, lab: true, rul: true, cm: false }; }, sel: ".mk-stage",
-      t: T("Una farfalla del Natural History Museum di Londra. Il segmentatore di NEST ne ha tracciato il contorno (verde); il rilevatore ha trovato i cartellini (blu) e il righello (rosa). Clicca un cartellino per leggerne la trascrizione.", "A butterfly from the Natural History Museum in London. NEST's segmenter traced its outline (green); the detector found the labels (blue) and the ruler (pink). Click a label to read its transcription.") },
+      t: T("Una farfalla del Natural History Museum di Londra. Il segmentatore di NEST ne ha tracciato il contorno (verde); il rilevatore ha trovato i cartellini (blu) e il righello (rosa). Con un clic su un cartellino se ne legge la trascrizione.", "A butterfly from the Natural History Museum in London. NEST's segmenter traced its outline (green); the detector found the labels (blue) and the ruler (pink). Clicking a label shows its transcription.") },
     { go() { S.bf = 0; }, sel: ".mk-name", done: () => !!S.bfDec[BF[0]?.k],
-      t: T("Il classificatore propone un genere con la sua confidenza. Se ti sembra giusto, premi «Accetta»: solo allora entra nei dati.", "The classifier proposes a genus with its confidence. If it looks right, press “Accept”: only then does it enter the data.") },
+      t: T("Il classificatore propone un genere con la sua confidenza. Il nome entra nei dati solo dopo un clic su «Accetta».", "The classifier proposes a genus with its confidence. The name enters the data only after a click on “Accept”.") },
     { go() { S.bf = iPar; S.lab = -1; }, sel: ".mk-name", done: () => !!S.bfDec[BF[iPar]?.k],
-      t: T("Qui il modello sbaglia con l'82 % di confidenza: propone Euchloe, ma è un podalirio, Iphiclides podalirius. Il genere giusto non è fra le cinque proposte: scrivi «Iphiclides» nel campo e premi Invio.", "Here the model is wrong with 82 % confidence: it proposes Euchloe, but this is a scarce swallowtail, Iphiclides podalirius. The right genus is not among the five proposals: type “Iphiclides” in the field and press Enter.") },
+      t: T("Qui il modello sbaglia con l'82 % di confidenza: propone Euchloe, ma è un podalirio, Iphiclides podalirius. Il genere giusto non è fra le cinque proposte: va scritto «Iphiclides» nel campo e confermato con Invio.", "Here the model is wrong with 82 % confidence: it proposes Euchloe, but this is a scarce swallowtail, Iphiclides podalirius. The right genus is not among the five proposals: “Iphiclides” has to be typed in the field and confirmed with Enter.") },
     { go() { S.bf = iPap; S.lab = -1; S.lay.cm = true; S.ppmDraft = null; }, sel: ".mk-meas", done: () => S.scale[BF[iPap]?.k] != null,
-      t: T("Il righello è stato letto al doppio: i segni rossi da 1 cm cadono ogni 2 cm. Scrivi 22,5 px/mm e applica: l'ingombro si ricalcola e la correzione resta nel registro.", "The ruler was read at double the spacing: the red 1 cm marks fall every 2 cm. Type 22.5 px/mm and apply: the extent is recomputed and the correction stays in the log.") },
+      t: T("Il righello è stato letto al doppio: i segni rossi da 1 cm cadono ogni 2 cm. Il valore giusto è 22,5 px/mm: una volta applicato, l'ingombro si ricalcola e la correzione resta nel registro.", "The ruler was read at double the spacing: the red 1 cm marks fall every 2 cm. The right value is 22.5 px/mm: once applied, the extent is recomputed and the correction stays in the log.") },
     { go() { S.tab.bf = "gallery"; }, sel: ".mk-gal",
-      t: T("La galleria raggruppa i ritagli per proposta: si decide un gruppo intero con un clic. Prova «Accetta il gruppo».", "The gallery groups crops by proposal: a whole group is decided with one click. Try “Accept group”.") },
+      t: T("La galleria raggruppa i ritagli per proposta: con «Accetta il gruppo» si decide un gruppo intero in un clic.", "The gallery groups crops by proposal: “Accept group” decides a whole group with one click.") },
     { go() { S.mode = "img"; S.proj.img = "crab"; S.tab.crab = "canvas"; }, sel: ".mk-stage",
       t: T("Un rilievo di campo in mangrovia: 63 granchi in una foto da 45 megapixel, 26 dentro il telaio. A terra non c'è una scala, quindi l'area è sconosciuta e la densità non si calcola.", "A mangrove field survey: 63 crabs in one 45-megapixel photo, 26 inside the frame. There is no scale on the ground, so the area is unknown and no density is computed.") },
     { go() { S.mode = "vid"; S.proj.vid = "gor"; }, sel: ".mk-props",
-      t: T("Shabani e Kiyomasa alla finestra: il modello propone 19 episodi di contatto. Clicca un orario per rivederlo, poi confermalo o scartalo.", "Shabani and Kiyomasa at the window: the model proposes 19 contact episodes. Click a time to replay it, then confirm or reject it.") },
+      t: T("Shabani e Kiyomasa alla finestra: il modello propone 19 episodi di contatto. Con un clic sull'orario si rivede l'episodio, che poi si conferma o si scarta.", "Shabani and Kiyomasa at the window: the model proposes 19 contact episodes. Clicking a time replays the episode, which is then confirmed or rejected.") },
     { go() { S.mode = "db"; const p = PRESETS()[0][1]; S.db = { t: p.t, f: p.f.map(x => [...x]), g: "", sort: null, q: "" }; }, sel: ".mk-db", at: "br",
-      t: T("Tutto finisce in un database: farfalle, granchi, episodi, vespe e il registro delle tue decisioni. Filtra, raggruppa, esporta in CSV o Darwin Core.", "Everything ends up in one database: butterflies, crabs, episodes, wasps and the log of your decisions. Filter, group, export to CSV or Darwin Core.") },
+      t: T("Tutto finisce in un database: farfalle, granchi, episodi, vespe e il registro delle decisioni. Le righe si possono filtrare, raggruppare ed esportare in CSV o Darwin Core.", "Everything ends up in one database: butterflies, crabs, episodes, wasps and the decision log. Rows can be filtered, grouped and exported to CSV or Darwin Core.") },
     { go() { S.mode = "models"; S.model = "cls"; S.metric = "acc"; }, sel: ".mk-chartw",
       t: T("Il classificatore è stato addestrato in NEST su 11.780 immagini: qui le curve per epoca, il confronto con DINOv2 e la prova sulle 17 foto del museo.", "The classifier was trained in NEST on 11,780 images: here are the per-epoch curves, the comparison with DINOv2 and the test on the 17 museum photos.") },
     { go() {}, sel: ".mk-top",
-      t: T("La visita finisce qui: ora puoi cliccare dove vuoi. Le decisioni che prendi finiscono in Database › Registro delle decisioni.", "That's the end of the tour: now you can click wherever you like. Your decisions end up in Database › Decision log.") }
+      t: T("La visita finisce qui; la demo resta esplorabile liberamente. Le decisioni prese sono in Database › Registro delle decisioni.", "The tour ends here; the demo can still be explored freely. The decisions made are in Database › Decision log.") }
   ];
   const tour = { on: false, i: 0, intro: true };
   function tourHtml() {
-    if (tour.intro && !tour.on) return `<div class="mk-intro"><div><b>${T("Visita guidata", "Guided tour")}</b><p>${T("Due minuti fra farfalle, granchi, gorilla, database e modelli. Oppure esplora da solo: è tutto cliccabile.", "Two minutes through butterflies, crabs, gorillas, database and models. Or explore on your own: everything is clickable.")}</p><div class="mk-row"><button type="button" class="mk-btn pri" data-tour="start">${T("Inizia", "Start")} →</button><button type="button" class="mk-btn" data-tour="end">${T("Esploro da solo", "I'll explore")}</button></div></div></div>`;
+    if (tour.intro && !tour.on) return `<div class="mk-intro"><div><b>${T("Visita guidata", "Guided tour")}</b><p>${T("Due minuti fra farfalle, granchi, gorilla, database e modelli. In alternativa, la demo si può esplorare liberamente.", "Two minutes through butterflies, crabs, gorillas, database and models. Alternatively, the demo can be explored freely.")}</p><div class="mk-row"><button type="button" class="mk-btn pri" data-tour="start">${T("Inizia", "Start")} →</button><button type="button" class="mk-btn" data-tour="end">${T("Esplorazione libera", "Free exploration")}</button></div></div></div>`;
     if (!tour.on) return "";
     const st = STEPS()[tour.i], n = STEPS().length;
     return `<div class="mk-spot" id="mkSpot"></div><div class="mk-bub" id="mkBub"><small>${tour.i + 1} / ${n}</small><p>${st.t}</p><div class="mk-row">${tour.i ? `<button type="button" class="mk-btn sm" data-tour="prev">←</button>` : ""}<button type="button" class="mk-btn pri sm" data-tour="${tour.i < n - 1 ? "next" : "end"}">${tour.i < n - 1 ? T("Avanti", "Next") + " →" : T("Fine", "Done")}</button><button type="button" class="mk-link" data-tour="end">${T("Esci", "Exit")}</button></div></div>`;
