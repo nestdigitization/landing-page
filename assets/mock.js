@@ -64,9 +64,9 @@
   const NESTS = [7, 12, 15, 19, 22, 60];
   const WCLIPS = [
     { v: "wasp-traces", t: ["Tracce di SAM 3", "SAM 3 tracks"], d: ["Fondatrice e intrusa sul favo: un contorno per vespa, tracciato su tutto il video.", "Foundress and intruder on the comb: one outline per wasp, tracked through the video."] },
-    { v: "wasp-contacts", t: ["Contatti proposti", "Proposed contacts"], d: ["Quando i contorni si avvicinano sotto soglia nasce una proposta di «contatto».", "When outlines come closer than the threshold, a “contact” proposal is created."] },
+    { v: "wasp-contacts", t: ["Contatti proposti", "Proposed contacts"], d: ["Quando i contorni si avvicinano oltre la soglia, NEST propone un «contatto».", "When the outlines come closer than the threshold, NEST suggests a “contact”."] },
     { v: "wasp-rule", t: ["La regola sul fotogramma", "The rule on the frame"], d: ["La distanza fra i contorni scorre sotto il video: dove scende sotto la linea, c'è contatto.", "The distance between outlines runs under the video: below the line means contact."] },
-    { v: "wasp-beforeafter", t: ["Prima e dopo", "Before and after"], d: ["La fondatrice prima e dopo l'intrusione: le pose diventano misure confrontabili.", "The foundress before and after the intrusion: poses become comparable measures."] }
+    { v: "wasp-beforeafter", t: ["Prima e dopo", "Before and after"], d: ["La fondatrice prima e dopo l'intrusione, con le misure ricavate dalle pose.", "The foundress before and after the intrusion, with the measures taken from the poses."] }
   ];
 
   /* ---------------- icons ---------------- */
@@ -242,7 +242,7 @@
       <aside class="mk-card">
         <div class="mk-card-h"><b>${T("Rilievo di campo", "Field survey")}</b><span>8192 × 5464 px</span></div>
         <section><div class="mk-kpis"><div><b>${CR.length}</b><span>${T("granchi segmentati", "crabs segmented")}</span></div><div><b>${nin}</b><span>${T("dentro il telaio", "inside the frame")}</span></div><div><b class="mk-miss">?</b><span>${T("area: sconosciuta", "area: unknown")}</span></div></div>
-          <p class="mk-tip">${T("Nessuna scala a terra né dati del drone: NEST dichiara l'area sconosciuta invece di inventare una densità.", "No ground scale and no drone data: NEST declares the area unknown instead of inventing a density.")}</p></section>
+          <p class="mk-tip">${T("Non c'è una scala a terra e mancano i dati del drone: l'area è sconosciuta e la densità non si calcola.", "There is no scale on the ground and no drone data: the area is unknown, so no density is computed.")}</p></section>
         <section><h5>${T("Granchio selezionato", "Selected crab")}</h5>${c ? `<div class="mk-kv"><span>n.</span><b>${c.i + 1}</b></div><div class="mk-kv"><span>${T("Confidenza", "Confidence")}</span><b>${pct(c.c, 1)}</b></div><div class="mk-kv"><span>${T("Nel telaio", "In the frame")}</span><b>${yes(c.inside)}</b></div><div class="mk-kv"><span>${T("Area", "Area")}</span><b>${c.area.toLocaleString(en() ? "en-GB" : "it-IT")} px²</b><small>${T("in mm² solo con una scala", "in mm² only with a scale")}</small></div>`
           : `<p class="mk-tip">${T("Clicca un contorno sulla foto.", "Click an outline on the photo.")}</p>`}</section>
       </aside>
@@ -625,7 +625,7 @@
     { go() { Object.assign(S, { mode: "img", bf: 0, lab: -1 }); S.proj.img = "bf"; S.tab.bf = "canvas"; S.lay = { poly: true, lab: true, rul: true, cm: false }; }, sel: ".mk-stage",
       t: T("Una farfalla del Natural History Museum di Londra. Il segmentatore di NEST ne ha tracciato il contorno (verde); il rilevatore ha trovato i cartellini (blu) e il righello (rosa). Clicca un cartellino per leggerne la trascrizione.", "A butterfly from the Natural History Museum in London. NEST's segmenter traced its outline (green); the detector found the labels (blue) and the ruler (pink). Click a label to read its transcription.") },
     { go() { S.bf = 0; }, sel: ".mk-name", done: () => !!S.bfDec[BF[0]?.k],
-      t: T("Il classificatore propone un genere con la sua confidenza. Niente diventa dato finché una persona non lo accetta: premi «Accetta».", "The classifier proposes a genus with its confidence. Nothing becomes data until a person accepts it: press “Accept”.") },
+      t: T("Il classificatore propone un genere con la sua confidenza. Se ti sembra giusto, premi «Accetta»: solo allora entra nei dati.", "The classifier proposes a genus with its confidence. If it looks right, press “Accept”: only then does it enter the data.") },
     { go() { S.bf = iPar; S.lab = -1; }, sel: ".mk-name", done: () => !!S.bfDec[BF[iPar]?.k],
       t: T("Qui il modello sbaglia con l'82 % di confidenza: propone Euchloe, ma è un podalirio, Iphiclides podalirius. Il genere giusto non è fra le cinque proposte: scrivi «Iphiclides» nel campo e premi Invio.", "Here the model is wrong with 82 % confidence: it proposes Euchloe, but this is a scarce swallowtail, Iphiclides podalirius. The right genus is not among the five proposals: type “Iphiclides” in the field and press Enter.") },
     { go() { S.bf = iPap; S.lab = -1; S.lay.cm = true; S.ppmDraft = null; }, sel: ".mk-meas", done: () => S.scale[BF[iPap]?.k] != null,
@@ -633,7 +633,7 @@
     { go() { S.tab.bf = "gallery"; }, sel: ".mk-gal",
       t: T("La galleria raggruppa i ritagli per proposta: si decide un gruppo intero con un clic. Prova «Accetta il gruppo».", "The gallery groups crops by proposal: a whole group is decided with one click. Try “Accept group”.") },
     { go() { S.mode = "img"; S.proj.img = "crab"; S.tab.crab = "canvas"; }, sel: ".mk-stage",
-      t: T("Un rilievo di campo in mangrovia: 63 granchi in una foto da 45 megapixel, 26 dentro il telaio. Senza scala a terra NEST dichiara l'area sconosciuta invece di inventare una densità.", "A mangrove field survey: 63 crabs in one 45-megapixel photo, 26 inside the frame. Without a ground scale NEST declares the area unknown instead of inventing a density.") },
+      t: T("Un rilievo di campo in mangrovia: 63 granchi in una foto da 45 megapixel, 26 dentro il telaio. A terra non c'è una scala, quindi l'area è sconosciuta e la densità non si calcola.", "A mangrove field survey: 63 crabs in one 45-megapixel photo, 26 inside the frame. There is no scale on the ground, so the area is unknown and no density is computed.") },
     { go() { S.mode = "vid"; S.proj.vid = "gor"; }, sel: ".mk-props",
       t: T("Shabani e Kiyomasa alla finestra: il modello propone 19 episodi di contatto. Clicca un orario per rivederlo, poi confermalo o scartalo.", "Shabani and Kiyomasa at the window: the model proposes 19 contact episodes. Click a time to replay it, then confirm or reject it.") },
     { go() { S.mode = "db"; const p = PRESETS()[0][1]; S.db = { t: p.t, f: p.f.map(x => [...x]), g: "", sort: null, q: "" }; }, sel: ".mk-db", at: "br",
@@ -641,7 +641,7 @@
     { go() { S.mode = "models"; S.model = "cls"; S.metric = "acc"; }, sel: ".mk-chartw",
       t: T("Il classificatore è stato addestrato in NEST su 11.780 immagini: qui le curve per epoca, il confronto con DINOv2 e la prova sulle 17 foto del museo.", "The classifier was trained in NEST on 11,780 images: here are the per-epoch curves, the comparison with DINOv2 and the test on the 17 museum photos.") },
     { go() {}, sel: ".mk-top",
-      t: T("Ora è tutta tua: esplora liberamente. Le decisioni che prendi finiscono in Database › Registro delle decisioni.", "Now it is all yours: explore freely. Your decisions end up in Database › Decision log.") }
+      t: T("La visita finisce qui: ora puoi cliccare dove vuoi. Le decisioni che prendi finiscono in Database › Registro delle decisioni.", "That's the end of the tour: now you can click wherever you like. Your decisions end up in Database › Decision log.") }
   ];
   const tour = { on: false, i: 0, intro: true };
   function tourHtml() {
